@@ -16,6 +16,45 @@ function WhatsappMark({ className }: { className?: string }) {
   );
 }
 
+function GithubMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width={16} height={16} aria-hidden className={className}>
+      <path
+        fill="currentColor"
+        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+      />
+    </svg>
+  );
+}
+
+function FacebookMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden className={className}>
+      <path
+        fill="currentColor"
+        d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"
+      />
+    </svg>
+  );
+}
+
+function LinkedinMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden className={className}>
+      <path
+        fill="currentColor"
+        d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0zM7.12 20.452H3.56V9h3.56v11.452zM5.34 7.433a2.06 2.06 0 110-4.121 2.06 2.06 0 010 4.121zm15.112 13.019h-3.56v-5.569c0-1.328-.024-3.037-1.851-3.037-1.853 0-2.137 1.446-2.137 2.941v5.665h-3.56V9h3.417v1.561h.049c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.371 4.267 5.455v6.286z"
+      />
+    </svg>
+  );
+}
+
+const SOCIALS = [
+  { href: SITE.socials.github, label: "404 Legends on GitHub", Mark: GithubMark },
+  { href: SITE.socials.facebook, label: "404 Legends on Facebook", Mark: FacebookMark },
+  { href: SITE.socials.linkedin, label: "404 Legends on LinkedIn", Mark: LinkedinMark },
+] as const;
+
 export function Footer() {
   return (
     <footer className="border-t border-line bg-ink">
@@ -57,6 +96,21 @@ export function Footer() {
                 <WhatsappMark />
                 WhatsApp
               </Link>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+              {SOCIALS.map(({ href, label, Mark }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
+                >
+                  <Mark />
+                </Link>
+              ))}
             </div>
           </div>
 

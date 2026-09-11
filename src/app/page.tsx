@@ -23,6 +23,11 @@ const jsonLd = {
       telephone: SITE.phone,
       description: SITE.description,
       logo: `${SITE.url}/brand/mark-512.png`,
+      sameAs: [
+        SITE.socials.github,
+        SITE.socials.facebook,
+        SITE.socials.linkedin,
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
