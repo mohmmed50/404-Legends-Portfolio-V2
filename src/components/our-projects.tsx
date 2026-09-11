@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ClipboardList, GraduationCap } from "lucide-react";
+import {
+  ArrowUpRight,
+  ClipboardList,
+  GraduationCap,
+  QrCode,
+} from "lucide-react";
 import { ScrollReveal } from "@/components/scroll-reveal";
+
+const GITHUB_ORG = "404Leg3nd";
 
 type Project = {
   name: string;
   description: string;
   tags: string[];
-  repo?: string;
-  href?: string;
+  repo: string;
   image?: string;
   icon?: typeof ClipboardList;
   live?: string;
@@ -22,7 +28,16 @@ const PROJECTS: Project[] = [
     tags: ["Next.js", "Supabase", "TypeScript"],
     repo: "RSA-Acadamy",
     image: "/projects/rsa-academy.png",
-    live: "https://rsa-academy.online",
+    live: "https://rsa-academy-theta.vercel.app",
+  },
+  {
+    name: "Afro Egypt — Factory Workforce",
+    description:
+      "Workforce management platform for a factory client: attendance, overtime, payroll, and labor-cost tracking across four role-based logins.",
+    tags: ["Next.js", "TypeScript", "shadcn/ui"],
+    repo: "Afro-Egypt-attendance-system",
+    image: "/projects/afro-egypt-attendance.png",
+    live: "https://afro-egypt-attendance-system.vercel.app",
   },
   {
     name: "ZNU Queue & Ticket System",
@@ -34,12 +49,30 @@ const PROJECTS: Project[] = [
     live: "https://znu-counter-voice.vercel.app",
   },
   {
-    name: "Student Records System",
+    name: "Internal Management System",
     description:
-      "ASP.NET Core system for equivalent-certificate students: automatic grade calculation per certificate, three-role review dashboards, and a full audit log.",
-    tags: [".NET 8", "EF Core", "SQL Server"],
-    repo: "dynamic--form-based-web-application",
-    icon: ClipboardList,
+      "404 Legends' own internal tool for running the studio — clients, projects, payments, expenses, and project files, built and used in-house.",
+    tags: ["Next.js", "Prisma", "PostgreSQL"],
+    repo: "system-Mangment",
+    image: "/projects/system-management.png",
+    live: "https://system-mangment-404.vercel.app",
+  },
+  {
+    name: "Wedding Invitation",
+    description:
+      "A digital wedding invitation on one page — splash screen, live countdown, calendar and maps links, fully customisable from a single config file.",
+    tags: ["HTML", "CSS", "Vanilla JS"],
+    repo: "Wedding-invitation1",
+    image: "/projects/wedding-invitation1.png",
+    live: "https://wedding-invitation1-one.vercel.app",
+  },
+  {
+    name: "Airport Semantic Segmentation",
+    description:
+      "Local training and inference pipeline for airport-surface semantic segmentation — U-Net with a ResNet34 encoder, built end to end in PyTorch.",
+    tags: ["PyTorch", "U-Net", "Computer Vision"],
+    repo: "Airport-Semantic-Segmentation",
+    image: "/projects/airport-segmentation.png",
   },
   {
     name: "Hydration & Prayer Reminder Bot",
@@ -50,35 +83,33 @@ const PROJECTS: Project[] = [
     image: "/projects/reminder-drink-prayer.png",
   },
   {
-    name: "Learn Academy",
+    name: "Campus Core",
     description:
-      "Education platform variant focused on the financial side of a centre — parent payments, teacher salaries, financial reports, and daily cron reminders.",
-    tags: ["Next.js", "Supabase", "Tailwind"],
-    repo: "learn-academy",
-    image: "/projects/learn-academy.png",
-  },
-  {
-    name: "Wedding Invitations (3 editions)",
-    description:
-      "Three digital wedding-invitation builds — splash screen, live countdown, maps and RSVP — each fully customisable from a single config file.",
-    tags: ["HTML", "CSS", "Vanilla JS"],
-    href: "https://github.com/ebrahimmehasen?tab=repositories&q=wedding-invitation",
-    image: "/projects/wedding-invitation1.png",
-  },
-  {
-    name: "Student Registration Form",
-    description:
-      "PHP student-intake form with server-first submission and an offline JSON/CSV fallback, built as a fully RTL Arabic interface.",
-    tags: ["PHP", "JavaScript", "RTL"],
-    repo: "uni",
+      "Graduation project: a campus learning-management system with a Flutter app, a Laravel backend, and a machine-learning module, built by an 8-person team.",
+    tags: ["Flutter", "Laravel", "Machine Learning"],
+    repo: "campus_core",
     icon: GraduationCap,
+  },
+  {
+    name: "Student Records System",
+    description:
+      "ASP.NET Core system for equivalent-certificate students: automatic grade calculation per certificate, three-role review dashboards, and a full audit log.",
+    tags: [".NET 8", "EF Core", "SQL Server"],
+    repo: "dynamic--form-based-web-application",
+    icon: ClipboardList,
+  },
+  {
+    name: "QR Attendance System",
+    description:
+      "Desktop app that checks students in via camera QR scans, writing straight into per-course Excel sheets with automatic Google Drive sync.",
+    tags: ["Python", "PySide6", "OpenCV"],
+    repo: "AttendanceSystem",
+    icon: QrCode,
   },
 ];
 
 function projectHref(project: Project) {
-  return (
-    project.href ?? `https://github.com/ebrahimmehasen/${project.repo}#readme`
-  );
+  return `https://github.com/${GITHUB_ORG}/${project.repo}#readme`;
 }
 
 export function OurProjects() {
@@ -100,7 +131,7 @@ export function OurProjects() {
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
-            <ScrollReveal key={project.repo ?? project.href} delay={(i % 3) * 0.06}>
+            <ScrollReveal key={project.repo} delay={(i % 3) * 0.06}>
               <Link
                 href={projectHref(project)}
                 target="_blank"
