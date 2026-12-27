@@ -139,7 +139,7 @@ export function Technology({ t }: { t: Dictionary["technology"] }) {
                         <svg
                           viewBox="0 0 52 60"
                           aria-hidden
-                          className="absolute inset-0 h-full w-full fill-ink-3 stroke-white/15 transition-colors duration-300 group-hover:fill-brand-900 group-hover:stroke-brand-400"
+                          className="absolute inset-0 h-full w-full fill-ink-3 stroke-white/25 transition-colors duration-300 group-hover:fill-brand-900 group-hover:stroke-brand-400"
                         >
                           <path
                             d="M26 1 51 15.5v29L26 59 1 44.5v-29Z"
@@ -151,7 +151,7 @@ export function Technology({ t }: { t: Dictionary["technology"] }) {
                           alt=""
                           width={40}
                           height={40}
-                          className={`relative h-[54%] w-[54%] object-contain transition-transform duration-300 group-hover:scale-115 ${
+                          className={`relative h-[62%] w-[62%] object-contain transition-transform duration-300 group-hover:scale-115 ${
                             DARK_LOGOS.has(logo)
                               ? "brightness-0 invert"
                               : logo === "nextjs"
