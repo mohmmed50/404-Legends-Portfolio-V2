@@ -26,6 +26,12 @@ const PROJECTS: Project[] = [
     live: "https://hr-system-ten-tawny.vercel.app",
   },
   {
+    key: "karma",
+    tags: ["HTML", "CSS", "JavaScript"],
+    image: "/projects/karma-electronics.png",
+    live: "https://karma-store.404legend.space",
+  },
+  {
     key: "tabaany",
     tags: ["Flutter", "Android", "Web"],
     image: "/projects/tabaany.jpg",
@@ -57,12 +63,6 @@ const PROJECTS: Project[] = [
     repo: "Wedding-invitation1",
     image: "/projects/wedding-invitation.png",
     live: "https://wedding-invitation1-one.vercel.app",
-  },
-  {
-    key: "karma",
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: "/projects/karma-electronics.png",
-    live: "https://karma-store.404legend.space",
     wide: true,
   },
 ];
