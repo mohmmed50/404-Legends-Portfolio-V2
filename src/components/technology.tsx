@@ -22,7 +22,7 @@ const STACK_GROUPS = [
 export function Technology() {
   return (
     <section id="technology" className="border-b border-line bg-ink-2/40">
-      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-24 lg:py-32">
+      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28">
         <ScrollReveal className="max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
             TECHNOLOGY

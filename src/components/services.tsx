@@ -55,7 +55,7 @@ const SERVICES = [
 export function Services() {
   return (
     <section id="services" className="border-b border-line bg-ink">
-      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-24 lg:py-32">
+      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28">
         <ScrollReveal className="max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
             CAPABILITIES
@@ -71,7 +71,11 @@ export function Services() {
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ icon: Icon, title, description }, i) => (
-            <ScrollReveal key={title} delay={(i % 3) * 0.06}>
+            <ScrollReveal
+              key={title}
+              delay={(i % 3) * 0.06}
+              className="last:sm:col-span-2 last:lg:col-span-3"
+            >
               <TiltCard className="flex h-full flex-col bg-ink-2 p-7 transition-colors hover:bg-ink-3">
                 <div className="flex items-center justify-between">
                   <Icon
@@ -79,7 +83,7 @@ export function Services() {
                     className="text-brand-400"
                     strokeWidth={1.75}
                   />
-                  <span className="font-mono text-xs text-steel-600">
+                  <span className="font-mono text-xs text-steel-400">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -92,9 +96,6 @@ export function Services() {
               </TiltCard>
             </ScrollReveal>
           ))}
-          <div aria-hidden className="hidden bg-ink-2 sm:block lg:hidden" />
-          <div aria-hidden className="hidden bg-ink-2 lg:block" />
-          <div aria-hidden className="hidden bg-ink-2 lg:block" />
         </div>
       </div>
     </section>

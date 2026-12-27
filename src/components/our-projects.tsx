@@ -1,11 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  ClipboardList,
-  GraduationCap,
-  QrCode,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
 const GITHUB_ORG = "404Leg3nd";
@@ -16,10 +11,11 @@ type Project = {
   tags: string[];
   /** Omit when the source is private; `live` must then be set. */
   repo?: string;
-  image?: string;
-  icon?: typeof ClipboardList;
+  image: string;
   live?: string;
 };
+
+type RepoProject = Pick<Project, "name" | "description"> & { repo: string };
 
 const PROJECTS: Project[] = [
   {
@@ -53,7 +49,7 @@ const PROJECTS: Project[] = [
       "Queue and ticket-printing system in three synced parts: a desktop printer app, a public display, and a staff call page, live over Supabase.",
     tags: ["PySide6", "Next.js", "Supabase Realtime"],
     repo: "-ZNU_counter",
-    image: "/projects/znu-counter.png",
+    image: "/projects/znu-queue.png",
     live: "https://znu-counter-voice.vercel.app",
   },
   {
@@ -62,7 +58,7 @@ const PROJECTS: Project[] = [
       "404 Legend's own internal tool for running the studio — clients, projects, payments, expenses, and project files, built and used in-house.",
     tags: ["Next.js", "Prisma", "PostgreSQL"],
     repo: "system-Mangment",
-    image: "/projects/system-management.png",
+    image: "/projects/internal-system.png",
   },
   {
     name: "Wedding Invitation",
@@ -70,48 +66,41 @@ const PROJECTS: Project[] = [
       "A digital wedding invitation on one page — splash screen, live countdown, calendar and maps links, fully customisable from a single config file.",
     tags: ["HTML", "CSS", "Vanilla JS"],
     repo: "Wedding-invitation1",
-    image: "/projects/wedding-invitation1.png",
+    image: "/projects/wedding-invitation.png",
     live: "https://wedding-invitation1-one.vercel.app",
   },
+];
+
+const MORE_PROJECTS: RepoProject[] = [
   {
     name: "Airport Semantic Segmentation",
     description:
       "Local training and inference pipeline for airport-surface semantic segmentation — U-Net with a ResNet34 encoder, built end to end in PyTorch.",
-    tags: ["PyTorch", "U-Net", "Computer Vision"],
     repo: "Airport-Semantic-Segmentation",
-    image: "/projects/airport-segmentation.png",
   },
   {
     name: "Hydration & Prayer Reminder Bot",
     description:
       "Windows background bot that schedules activity-based hydration breaks around local prayer times, with an offline cache when the API is unreachable.",
-    tags: ["Python", "Win32", "Aladhan API"],
     repo: "reminder-drink-prayer",
-    image: "/projects/reminder-drink-prayer.png",
   },
   {
     name: "Campus Core",
     description:
       "Graduation project: a campus learning-management system with a Flutter app, a Laravel backend, and a machine-learning module, built by an 8-person team.",
-    tags: ["Flutter", "Laravel", "Machine Learning"],
     repo: "campus_core",
-    icon: GraduationCap,
   },
   {
     name: "Student Records System",
     description:
       "ASP.NET Core system for equivalent-certificate students: automatic grade calculation per certificate, three-role review dashboards, and a full audit log.",
-    tags: [".NET 8", "EF Core", "SQL Server"],
     repo: "dynamic--form-based-web-application",
-    icon: ClipboardList,
   },
   {
     name: "QR Attendance System",
     description:
       "Desktop app that checks students in via camera QR scans, writing straight into per-course Excel sheets with automatic Google Drive sync.",
-    tags: ["Python", "PySide6", "OpenCV"],
     repo: "AttendanceSystem",
-    icon: QrCode,
   },
 ];
 
@@ -120,12 +109,12 @@ function repoHref(repo: string) {
 }
 
 const LINK_CLASS =
-  "inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-medium text-ink-fg transition-colors hover:border-brand-400/60 hover:text-brand-200";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-4 text-sm font-medium text-ink-fg transition-colors hover:border-brand-400/60 hover:text-brand-200";
 
 export function OurProjects() {
   return (
     <section id="projects" className="border-b border-line bg-ink">
-      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-24 lg:py-32">
+      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28">
         <ScrollReveal className="max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
             OUR PROJECTS
@@ -144,26 +133,13 @@ export function OurProjects() {
             <ScrollReveal key={project.name} delay={(i % 3) * 0.06}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60">
                 <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={`${project.name} screenshot`}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-ink-3 to-ink-2">
-                      <div className="hex-grid absolute inset-0 opacity-25" aria-hidden />
-                      {project.icon ? (
-                        <project.icon
-                          size={40}
-                          strokeWidth={1.5}
-                          className="relative text-brand-400 transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : null}
-                    </div>
-                  )}
+                  <Image
+                    src={project.image}
+                    alt={`${project.name} screenshot`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                   {project.live ? (
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-brand-200 backdrop-blur-sm">
                       <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
@@ -173,7 +149,7 @@ export function OurProjects() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-sm font-semibold text-ink-fg">
+                  <h3 className="font-display text-lg font-semibold text-ink-fg">
                     {project.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
@@ -220,6 +196,36 @@ export function OurProjects() {
             </ScrollReveal>
           ))}
         </div>
+
+        <ScrollReveal className="mt-16">
+          <h3 className="font-display text-xl font-semibold text-ink-fg">
+            More on GitHub
+          </h3>
+          <ul className="mt-5 divide-y divide-line border-y border-line">
+            {MORE_PROJECTS.map((project) => (
+              <li key={project.name}>
+                <Link
+                  href={repoHref(project.repo)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1.5 py-5 md:grid-cols-[16rem_1fr_auto]"
+                >
+                  <span className="text-sm font-semibold text-ink-fg transition-colors group-hover:text-brand-200">
+                    {project.name}
+                  </span>
+                  <span className="col-span-2 row-start-2 text-sm leading-relaxed text-ink-fg-muted md:col-span-1 md:row-start-auto">
+                    {project.description}
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className="mt-0.5 text-ink-fg-muted transition-colors group-hover:text-brand-300"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </ScrollReveal>
       </div>
     </section>
   );

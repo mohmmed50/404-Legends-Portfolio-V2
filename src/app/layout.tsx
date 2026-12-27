@@ -94,7 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-ink text-ink-fg">
         <noscript>
-          <style>{`[data-splash]{display:none !important}`}</style>
+          <style>{`[data-splash]{display:none !important}[style*="opacity"]{opacity:1 !important}`}</style>
         </noscript>
         <a
           href="#main"

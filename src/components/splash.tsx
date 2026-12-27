@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 
-const AUTO_DISMISS_MS = 2600;
+const AUTO_DISMISS_MS = 1500;
 const SESSION_KEY = "404l-splash-seen";
 
 export function Splash() {

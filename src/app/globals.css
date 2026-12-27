@@ -63,6 +63,9 @@
   --color-steel-400: var(--color-steel-400);
   --color-steel-600: var(--color-steel-600);
 
+  --color-ink-fg: var(--color-ink-fg);
+  --color-ink-fg-muted: var(--color-ink-fg-muted);
+
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);

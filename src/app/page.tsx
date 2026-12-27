@@ -8,7 +8,7 @@ import { OurProjects } from "@/components/our-projects";
 import { Technology } from "@/components/technology";
 import { CTA } from "@/components/cta";
 import { Footer } from "@/components/footer";
-import { SectionConnector } from "@/components/section-connector";
+import { TrackRecord } from "@/components/track-record";
 import { SITE } from "@/lib/site";
 
 const jsonLd = {
@@ -67,14 +67,13 @@ export default function Home() {
       <NavBar />
       <main id="main" className="flex-1">
         <Hero />
-        <SectionConnector>
-          <About />
-          <Services />
-          <Process />
-          <OurProjects />
-          <Technology />
-          <CTA />
-        </SectionConnector>
+        <TrackRecord />
+        <About />
+        <Services />
+        <Process />
+        <OurProjects />
+        <Technology />
+        <CTA />
       </main>
       <Footer />
     </>

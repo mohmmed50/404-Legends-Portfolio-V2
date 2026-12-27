@@ -60,7 +60,7 @@ export function HeroMark() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none absolute right-[-4rem] top-1/2 -translate-y-1/2 hidden lg:block"
+      className="pointer-events-none absolute right-[max(2.5rem,calc((100%-var(--container-max))/2+2.5rem))] inset-y-0 my-auto h-fit hidden lg:block"
       style={{ opacity: 0 }}
       aria-hidden
     >
@@ -71,7 +71,7 @@ export function HeroMark() {
         width={832}
         height={832}
         priority
-        className="h-[26rem] w-[26rem] opacity-90 drop-shadow-[0_0_60px_rgba(21,84,217,0.35)]"
+        className="h-80 w-80 xl:h-[26rem] xl:w-[26rem] opacity-90 drop-shadow-[0_0_60px_rgba(21,84,217,0.35)]"
       />
     </div>
   );

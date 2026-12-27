@@ -63,7 +63,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Link href="#top" className="inline-flex items-center gap-2.5">
               <Image
-                src="/brand/mark.png"
+                src="/brand/mark.svg"
                 alt=""
                 width={28}
                 height={28}
@@ -81,7 +81,7 @@ export function Footer() {
               <Link
                 href={`mailto:${SITE.email}`}
                 aria-label="Email 404 Legend"
-                className="inline-flex h-9 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <Mail size={16} />
                 {SITE.email}
@@ -91,7 +91,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Message 404 Legend on WhatsApp"
-                className="inline-flex h-9 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <WhatsappMark />
                 WhatsApp
@@ -106,7 +106,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
                 >
                   <Mark />
                 </Link>
@@ -122,7 +122,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-ink-fg-muted hover:text-ink-fg transition-colors"
+                className="py-2 text-sm text-ink-fg-muted hover:text-ink-fg transition-colors"
               >
                 {link.label}
               </Link>

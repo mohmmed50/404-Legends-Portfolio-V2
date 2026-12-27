@@ -58,7 +58,7 @@ export function NavBar() {
           aria-label="404 Legend — home"
         >
           <Image
-            src="/brand/mark.png"
+            src="/brand/mark.svg"
             alt=""
             width={34}
             height={34}
@@ -70,7 +70,7 @@ export function NavBar() {
           </span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.href.slice(1);
             return (

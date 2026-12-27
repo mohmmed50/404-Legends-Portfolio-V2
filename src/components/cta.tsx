@@ -23,7 +23,7 @@ export function CTA() {
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-(--container-max) px-6 lg:px-10 py-24 lg:py-32 text-center">
+      <div className="relative mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28 text-center">
         <ScrollReveal className="mx-auto max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
             START HERE
@@ -42,7 +42,7 @@ export function CTA() {
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-sm text-ink-fg-muted">
             <Link
               href={MAILTO}
-              className="transition-colors hover:text-brand-200"
+              className="py-2.5 transition-colors hover:text-brand-200"
             >
               {SITE.email}
             </Link>
@@ -53,7 +53,7 @@ export function CTA() {
               href={SITE.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-brand-200"
+              className="py-2.5 transition-colors hover:text-brand-200"
             >
               WhatsApp
             </Link>
