@@ -3,8 +3,17 @@ import { ArrowRight, ArrowDownRight } from "lucide-react";
 import { HeroMark } from "@/components/hero-mark";
 import { HeroIntro } from "@/components/hero-intro";
 import { MagneticButton } from "@/components/magnetic-button";
+import type { Dictionary } from "@/lib/i18n";
 
-export function Hero() {
+export function Hero({
+  t,
+  start,
+}: {
+  t: Dictionary["hero"];
+  start: string;
+}) {
+  const [where, notFound, becomes, legend] = t.title;
+
   return (
     <section
       id="top"
@@ -29,23 +38,22 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/80 px-3.5 py-1.5 font-mono text-xs tracking-wide text-brand-300"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              SOFTWARE ENGINEERING STUDIO
+              {t.badge}
             </div>
 
             <h1
               data-reveal
               className="mt-7 font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-ink-fg"
             >
-              Where <span className="text-gradient-brand">404</span> Becomes{" "}
-              <span className="text-gradient-brand">Legend.</span>
+              {where} <span className="text-gradient-brand">{notFound}</span>{" "}
+              {becomes} <span className="text-gradient-brand">{legend}</span>
             </h1>
 
             <p
               data-reveal
               className="mt-6 text-lg leading-relaxed text-ink-fg-muted max-w-xl"
             >
-              We engineer custom software, digital products, and AI systems —
-              turning complex problems into technology teams can rely on.
+              {t.intro}
             </p>
 
             <div data-reveal className="mt-8 flex flex-wrap items-center gap-4">
@@ -54,10 +62,10 @@ export function Hero() {
                   href="#contact"
                   className="group inline-flex items-center gap-2 rounded-md bg-brand-500 hover:bg-brand-400 transition-colors px-5 py-3 text-sm font-medium text-white"
                 >
-                  Start a Project
+                  {start}
                   <ArrowRight
                     size={16}
-                    className="transition-transform group-hover:translate-x-0.5"
+                    className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                   />
                 </Link>
               </MagneticButton>
@@ -65,10 +73,10 @@ export function Hero() {
                 href="#projects"
                 className="group inline-flex items-center gap-2 rounded-md border border-line px-5 py-3 text-sm font-medium text-ink-fg hover:border-brand-400/60 hover:text-brand-200 transition-colors"
               >
-                Explore Our Work
+                {t.explore}
                 <ArrowDownRight
                   size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             </div>
@@ -77,11 +85,7 @@ export function Hero() {
               data-reveal
               className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wide text-ink-fg-muted"
             >
-              {[
-                "Systems in production",
-                "Full-stack + AI",
-                "Architecture-first delivery",
-              ].map((item) => (
+              {t.points.map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <span className="h-1 w-1 rounded-full bg-brand-400" />
                   {item}

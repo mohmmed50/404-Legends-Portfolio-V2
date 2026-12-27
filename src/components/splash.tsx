@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import type { Dictionary } from "@/lib/i18n";
 
 const AUTO_DISMISS_MS = 1500;
 const SESSION_KEY = "404l-splash-seen";
 
-export function Splash() {
+export function Splash({ t }: { t: Dictionary["splash"] }) {
   const [visible, setVisible] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
@@ -137,9 +138,9 @@ export function Splash() {
         autoFocus
         className="group absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-md px-4 py-2 font-mono text-xs tracking-widest text-ink-fg-muted transition-colors hover:text-ink-fg focus-visible:text-ink-fg"
       >
-        <span>ENTER</span>
+        <span>{t.enter}</span>
         <span className="h-8 w-px bg-line transition-colors group-hover:bg-brand-400" />
-        <span className="sr-only">404 Legend — enter the site</span>
+        <span className="sr-only">{t.label}</span>
       </button>
     </div>
   );

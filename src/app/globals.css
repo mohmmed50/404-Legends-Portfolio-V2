@@ -114,6 +114,21 @@ body {
   font-family: var(--font-mono);
 }
 
+/* Arabic: its own font behind the brand Latin ones, joined letters, taller lines */
+html:lang(ar) {
+  --font-display: var(--font-plex-arabic), var(--font-space-grotesk);
+  --font-sans: var(--font-plex-arabic), var(--font-inter);
+  --font-mono: var(--font-plex-arabic), var(--font-jetbrains-mono);
+}
+
+:lang(ar) {
+  letter-spacing: normal;
+}
+
+:lang(ar):is(h1, h2, h3) {
+  line-height: 1.4;
+}
+
 .text-gradient-brand {
   background: linear-gradient(135deg, var(--color-brand-300) 0%, var(--color-brand-500) 55%, var(--color-brand-700) 100%);
   -webkit-background-clip: text;
@@ -129,6 +144,10 @@ body {
 .line-draw {
   transform: scaleX(0);
   transform-origin: left;
+}
+
+[dir="rtl"] .line-draw {
+  transform-origin: right;
 }
 
 .animate-pulse-slow {
@@ -164,5 +183,32 @@ body {
     filter: drop-shadow(0 0 75px rgba(93, 148, 255, 0.95))
       drop-shadow(0 0 140px rgba(61, 120, 238, 0.8))
       drop-shadow(0 0 220px rgba(21, 84, 217, 0.5));
+  }
+}
+
+/* The 1px gaps between cells show this background, so lines light up near the pointer */
+.spotlight-grid {
+  background: radial-gradient(
+      26rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      var(--color-brand-400),
+      transparent
+    )
+    var(--color-line);
+}
+
+.eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 5s infinite;
+}
+
+@keyframes eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
   }
 }

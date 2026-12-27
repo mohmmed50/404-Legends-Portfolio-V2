@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import type { Dictionary } from "@/lib/i18n";
+import { NAV_SECTIONS, SITE } from "@/lib/site";
 
-const LINKS = [...NAV_LINKS, { href: "#contact", label: "Contact" }];
+const LINKS = [...NAV_SECTIONS, "contact"] as const;
 
 function WhatsappMark({ className }: { className?: string }) {
   return (
@@ -50,12 +51,12 @@ function LinkedinMark({ className }: { className?: string }) {
 }
 
 const SOCIALS = [
-  { href: SITE.socials.github, label: "404 Legend on GitHub", Mark: GithubMark },
-  { href: SITE.socials.facebook, label: "404 Legend on Facebook", Mark: FacebookMark },
-  { href: SITE.socials.linkedin, label: "404 Legend on LinkedIn", Mark: LinkedinMark },
+  { href: SITE.socials.github, key: "github", Mark: GithubMark },
+  { href: SITE.socials.facebook, key: "facebook", Mark: FacebookMark },
+  { href: SITE.socials.linkedin, key: "linkedin", Mark: LinkedinMark },
 ] as const;
 
-export function Footer() {
+export function Footer({ t }: { t: Dictionary }) {
   return (
     <footer className="border-t border-line bg-ink">
       <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-14">
@@ -69,18 +70,20 @@ export function Footer() {
                 height={28}
                 className="h-7 w-7"
               />
-              <span className="font-display font-semibold text-base text-ink-fg">
+              <span
+                dir="ltr"
+                className="font-display font-semibold text-base text-ink-fg"
+              >
                 404 <span className="text-brand-400">LEGEND</span>
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-ink-fg-muted">
-              {SITE.tagline} We turn complex problems into reliable software
-              systems.
+              {t.meta.tagline} {t.footer.blurb}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href={`mailto:${SITE.email}`}
-                aria-label="Email 404 Legend"
+                aria-label={t.footer.email}
                 className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <Mail size={16} />
@@ -90,22 +93,22 @@ export function Footer() {
                 href={SITE.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Message 404 Legend on WhatsApp"
+                aria-label={t.footer.whatsapp}
                 className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <WhatsappMark />
-                WhatsApp
+                {t.contact.whatsapp}
               </Link>
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-              {SOCIALS.map(({ href, label, Mark }) => (
+              {SOCIALS.map(({ href, key, Mark }) => (
                 <Link
-                  key={label}
+                  key={key}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={t.footer[key]}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
                 >
                   <Mark />
@@ -115,16 +118,16 @@ export function Footer() {
           </div>
 
           <nav
-            aria-label="Footer"
+            aria-label={t.nav.footer}
             className="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-3"
           >
-            {LINKS.map((link) => (
+            {LINKS.map((id) => (
               <Link
-                key={link.href}
-                href={link.href}
+                key={id}
+                href={`#${id}`}
                 className="py-2 text-sm text-ink-fg-muted hover:text-ink-fg transition-colors"
               >
-                {link.label}
+                {t.nav[id]}
               </Link>
             ))}
           </nav>
@@ -132,9 +135,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-fg-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} <bdi>{SITE.name}</bdi>. {t.footer.rights}
           </p>
-          <p className="font-mono">PREMIUM SOFTWARE SOLUTIONS</p>
+          <p className="font-mono">{t.footer.motto}</p>
         </div>
       </div>
     </footer>

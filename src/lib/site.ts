@@ -15,10 +15,10 @@ export const SITE = {
   },
 } as const;
 
-export const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#projects", label: "Projects" },
-  { href: "#technology", label: "Technology" },
+export const NAV_SECTIONS = [
+  "about",
+  "services",
+  "process",
+  "projects",
+  "technology",
 ] as const;

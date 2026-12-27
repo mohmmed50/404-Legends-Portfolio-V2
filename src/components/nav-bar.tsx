@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS } from "@/lib/site";
+import { Languages, Menu, X } from "lucide-react";
+import { LANG_PATH, type Dictionary, type Lang } from "@/lib/i18n";
+import { NAV_SECTIONS } from "@/lib/site";
 
-const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
-
-export function NavBar() {
+export function NavBar({ lang, t }: { lang: Lang; t: Dictionary["nav"] }) {
+  const otherLang = lang === "en" ? "ar" : "en";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -21,7 +21,7 @@ export function NavBar() {
   }, []);
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+    const sections = NAV_SECTIONS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
     if (sections.length === 0) return;
@@ -49,13 +49,13 @@ export function NavBar() {
       }`}
     >
       <nav
-        aria-label="Primary"
+        aria-label={t.primary}
         className="mx-auto flex h-[4.5rem] max-w-(--container-max) items-center justify-between px-6 lg:px-10"
       >
         <Link
           href="#top"
           className="flex items-center gap-2.5 shrink-0"
-          aria-label="404 Legend — home"
+          aria-label={t.home}
         >
           <Image
             src="/brand/mark.svg"
@@ -65,18 +65,21 @@ export function NavBar() {
             priority
             className="h-8 w-8"
           />
-          <span className="font-display font-semibold text-[1.05rem] tracking-tight text-ink-fg">
+          <span
+            dir="ltr"
+            className="font-display font-semibold text-[1.05rem] tracking-tight text-ink-fg"
+          >
             404 <span className="text-brand-400">LEGEND</span>
           </span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-6 lg:gap-8">
-          {NAV_LINKS.map((link) => {
-            const isActive = active === link.href.slice(1);
+        <ul className="hidden md:flex items-center gap-4 lg:gap-8">
+          {NAV_SECTIONS.map((id) => {
+            const isActive = active === id;
             return (
-              <li key={link.href}>
+              <li key={id}>
                 <Link
-                  href={link.href}
+                  href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={`text-sm transition-colors ${
                     isActive
@@ -84,44 +87,52 @@ export function NavBar() {
                       : "text-ink-fg-muted hover:text-ink-fg"
                   }`}
                 >
-                  {link.label}
+                  {t[id]}
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="flex items-center gap-2 lg:gap-4">
+          <Link
+            href={LANG_PATH[otherLang]}
+            hrefLang={otherLang}
+            lang={otherLang}
+            className="inline-flex h-11 items-center gap-1.5 px-2 text-sm text-ink-fg-muted transition-colors hover:text-ink-fg"
+          >
+            <Languages size={16} aria-hidden />
+            {otherLang === "ar" ? "العربية" : "English"}
+          </Link>
           <Link
             href="#contact"
-            className="inline-flex items-center rounded-md bg-brand-500 hover:bg-brand-400 transition-colors px-4 py-2 text-sm font-medium text-white"
+            className="hidden md:inline-flex items-center whitespace-nowrap rounded-md bg-brand-500 hover:bg-brand-400 transition-colors px-4 py-2 text-sm font-medium text-white"
           >
-            Start a Project
+            {t.start}
           </Link>
+          <button
+            type="button"
+            className="md:hidden inline-flex items-center justify-center h-11 w-11 -me-2 text-ink-fg"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="md:hidden inline-flex items-center justify-center h-11 w-11 -mr-2 text-ink-fg"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
       </nav>
 
       {open && (
         <div className="md:hidden bg-ink border-t border-line">
           <ul className="px-6 py-4 flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+            {NAV_SECTIONS.map((id) => (
+              <li key={id}>
                 <Link
-                  href={link.href}
+                  href={`#${id}`}
                   onClick={() => setOpen(false)}
                   className="block py-2.5 text-base text-ink-fg-muted hover:text-ink-fg transition-colors"
                 >
-                  {link.label}
+                  {t[id]}
                 </Link>
               </li>
             ))}
@@ -131,7 +142,7 @@ export function NavBar() {
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center rounded-md bg-brand-500 px-4 py-2.5 text-sm font-medium text-white"
               >
-                Start a Project
+                {t.start}
               </Link>
             </li>
           </ul>

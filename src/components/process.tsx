@@ -4,43 +4,11 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import type { Dictionary } from "@/lib/i18n";
 
 let registered = false;
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Discover",
-    description: "Map the real problem, constraints, and what success looks like.",
-  },
-  {
-    n: "02",
-    title: "Architect",
-    description: "Design the system, data model, and integration boundaries.",
-  },
-  {
-    n: "03",
-    title: "Build",
-    description: "Engineer it in reviewable increments with tests alongside.",
-  },
-  {
-    n: "04",
-    title: "Test",
-    description: "Validate against real scenarios, edge cases, and load.",
-  },
-  {
-    n: "05",
-    title: "Deploy",
-    description: "Ship to production with monitoring and a rollback path.",
-  },
-  {
-    n: "06",
-    title: "Evolve",
-    description: "Maintain, optimize, and scale as the system earns its keep.",
-  },
-];
-
-export function Process() {
+export function Process({ t }: { t: Dictionary["process"] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
 
@@ -87,14 +55,13 @@ export function Process() {
       <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28">
         <ScrollReveal className="max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
-            HOW WE WORK
+            {t.eyebrow}
           </span>
           <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-ink-fg">
-            Engineering process
+            {t.title}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-ink-fg-muted">
-            Six stages, run in the open — you always know what we&apos;re on and
-            what&apos;s next.
+            {t.intro}
           </p>
         </ScrollReveal>
 
@@ -106,8 +73,8 @@ export function Process() {
           />
 
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {STEPS.map((step, i) => (
-              <ScrollReveal key={step.n} delay={(i % 6) * 0.05}>
+            {t.steps.map((step, i) => (
+              <ScrollReveal key={step.title} delay={(i % 6) * 0.05}>
                 <div className="relative">
                   <div className="flex items-center gap-3 xl:block">
                     <span
@@ -115,7 +82,7 @@ export function Process() {
                       aria-hidden
                     />
                     <span className="font-mono text-sm text-brand-400 xl:mt-4 xl:block">
-                      {step.n}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="mt-3 font-display font-semibold text-lg text-ink-fg">

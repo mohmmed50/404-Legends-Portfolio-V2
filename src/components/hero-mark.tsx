@@ -60,7 +60,7 @@ export function HeroMark() {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none absolute right-[max(2.5rem,calc((100%-var(--container-max))/2+2.5rem))] inset-y-0 my-auto h-fit hidden lg:block"
+      className="pointer-events-none absolute end-[max(2.5rem,calc((100%-var(--container-max))/2+2.5rem))] inset-y-0 my-auto h-fit hidden lg:block"
       style={{ opacity: 0 }}
       aria-hidden
     >

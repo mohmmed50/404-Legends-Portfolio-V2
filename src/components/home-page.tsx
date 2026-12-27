@@ -9,9 +9,10 @@ import { Technology } from "@/components/technology";
 import { CTA } from "@/components/cta";
 import { Footer } from "@/components/footer";
 import { TrackRecord } from "@/components/track-record";
+import { DICTIONARY, LANG_PATH, type Lang } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-const jsonLd = {
+const jsonLd = (lang: Lang) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -21,7 +22,7 @@ const jsonLd = {
       url: SITE.url,
       email: SITE.email,
       telephone: SITE.phone,
-      description: SITE.description,
+      description: DICTIONARY[lang].meta.description,
       logo: `${SITE.url}/brand/mark-512.png`,
       sameAs: [
         SITE.socials.github,
@@ -48,34 +49,36 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
-      url: SITE.url,
+      url: new URL(LANG_PATH[lang], SITE.url).href,
       name: SITE.name,
       publisher: { "@id": `${SITE.url}/#organization` },
-      inLanguage: "en",
+      inLanguage: lang,
     },
   ],
-};
+});
 
-export default function Home() {
+export function HomePage({ lang }: { lang: Lang }) {
+  const t = DICTIONARY[lang];
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)) }}
       />
-      <Splash />
-      <NavBar />
+      <Splash t={t.splash} />
+      <NavBar lang={lang} t={t.nav} />
       <main id="main" className="flex-1">
-        <Hero />
-        <TrackRecord />
-        <About />
-        <Services />
-        <Process />
-        <OurProjects />
-        <Technology />
-        <CTA />
+        <Hero t={t.hero} start={t.nav.start} />
+        <TrackRecord t={t.track} />
+        <About t={t.about} />
+        <Services t={t.services} />
+        <Process t={t.process} />
+        <OurProjects t={t.projects} />
+        <Technology t={t.technology} />
+        <CTA t={t.contact} />
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

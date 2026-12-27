@@ -1,43 +1,19 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
+import type { Dictionary } from "@/lib/i18n";
 
-const FOUR_ZERO_FOUR = [
-  "A missing piece",
-  "A broken system",
-  "A workflow no one has automated",
-  "A problem no one has solved yet",
-];
-
-const LEGEND = [
-  "Production systems, not prototypes",
-  "Architecture that survives scale",
-  "Code we can hand over and support",
-  "Judgment on what to build — and what not to",
-];
-
-const FOOTPRINT = [
-  "Education platforms",
-  "Queue & operations systems",
-  "Internal tools & dashboards",
-  "Automation & AI workflows",
-];
-
-export function About() {
+export function About({ t }: { t: Dictionary["about"] }) {
   return (
     <section id="about" className="border-b border-line bg-ink">
       <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28">
         <ScrollReveal className="max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
-            ABOUT 404 LEGEND
+            {t.eyebrow}
           </span>
           <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-ink-fg">
-            A software engineering studio, not a website shop.
+            {t.title}
           </h2>
           <p className="mt-6 text-base leading-relaxed text-ink-fg-muted">
-            404 Legend builds custom software, web and mobile applications,
-            enterprise systems, and AI-powered products for organizations that
-            need technology they can rely on. We take a problem from first
-            conversation to a system running in production — and stay
-            accountable for how it holds up.
+            {t.body}
           </p>
         </ScrollReveal>
 
@@ -48,11 +24,10 @@ export function About() {
                 404
               </span>
               <p className="mt-3 text-sm text-ink-fg-muted">
-                Every hard problem starts as a 404 — something missing, broken,
-                or unsolved.
+                {t.problemIntro}
               </p>
               <ul className="mt-6 space-y-2.5">
-                {FOUR_ZERO_FOUR.map((item) => (
+                {t.problems.map((item) => (
                   <li
                     key={item}
                     className="flex items-center gap-3 text-sm text-ink-fg-muted"
@@ -71,11 +46,10 @@ export function About() {
                 LEGEND
               </span>
               <p className="mt-3 text-sm text-ink-fg-muted">
-                What we bring to it — engineering discipline and the standard we
-                hold every build to.
+                {t.legendIntro}
               </p>
               <ul className="mt-6 space-y-2.5">
-                {LEGEND.map((item) => (
+                {t.legend.map((item) => (
                   <li
                     key={item}
                     className="flex items-center gap-3 text-sm text-ink-fg-muted"
@@ -92,10 +66,10 @@ export function About() {
         <ScrollReveal delay={0.05}>
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-ink-2 p-6 sm:flex-row sm:items-center sm:gap-8">
             <span className="font-mono text-xs tracking-widest text-brand-300 whitespace-nowrap">
-              WHAT WE&apos;VE BUILT
+              {t.builtTitle}
             </span>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {FOOTPRINT.map((item) => (
+              {t.built.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-2.5 text-sm text-ink-fg-muted"

@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ContactForm } from "@/components/contact-form";
+import type { Dictionary } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent(
-  "Project inquiry — 404 Legend"
-)}`;
+export function CTA({ t }: { t: Dictionary["contact"] }) {
+  const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(t.subject)}`;
 
-export function CTA() {
   return (
     <section
       id="contact"
@@ -26,22 +25,20 @@ export function CTA() {
       <div className="relative mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 md:py-24 lg:py-28 text-center">
         <ScrollReveal className="mx-auto max-w-2xl">
           <span className="font-mono text-xs tracking-widest text-brand-300">
-            START HERE
+            {t.eyebrow}
           </span>
           <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-ink-fg">
-            Have a problem worth engineering a solution for?
+            {t.title}
           </h2>
           <p className="mt-6 text-lg text-ink-fg-muted">
-            Tell us what you&apos;re building and where it&apos;s stuck.
-            We&apos;ll come back with how we&apos;d approach it — scope, stack,
-            and the risks worth knowing about.
+            {t.intro}
           </p>
 
-          <ContactForm />
+          <ContactForm t={t.form} />
 
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-sm text-ink-fg-muted">
             <Link
-              href={MAILTO}
+              href={mailto}
               className="py-2.5 transition-colors hover:text-brand-200"
             >
               {SITE.email}
@@ -55,7 +52,7 @@ export function CTA() {
               rel="noopener noreferrer"
               className="py-2.5 transition-colors hover:text-brand-200"
             >
-              WhatsApp
+              {t.whatsapp}
             </Link>
           </p>
         </ScrollReveal>

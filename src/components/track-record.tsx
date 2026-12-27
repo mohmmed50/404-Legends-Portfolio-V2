@@ -1,71 +1,119 @@
 import Image from "next/image";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { TabaanyLogo } from "@/components/tabaany-logo";
+import { TrackPanel } from "@/components/track-panel";
+import type { Dictionary } from "@/lib/i18n";
 
 const STATS = [
-  { value: "20,000+", label: "Students served" },
-  { value: "50+", label: "Projects delivered" },
-  { value: "12+", label: "Factories and companies" },
-];
+  { value: "20,000+", key: "students" },
+  { value: "50+", key: "projects" },
+  { value: "12+", key: "companies" },
+] as const;
 
 const LOGOS = [
-  { name: "Afro Egypt", src: "/clients/afro-egypt.webp" },
-  {
-    name: "Zagazig National University",
-    src: "/clients/zagazig-national-university.webp",
-  },
-  { name: "ZNU Students' Union", src: "/clients/znu-students-union.webp" },
-  { name: "RSA Academy", src: "/clients/rsa.webp" },
-  { name: "Tabaany", src: "/clients/tabaany.webp" },
-];
+  { key: "afroEgypt", src: "/clients/afro-egypt-reversed.webp" },
+  { key: "znu", src: "/clients/zagazig-national-university.webp" },
+  { key: "union", src: "/clients/znu-students-union-badge.webp" },
+  { key: "rsa", src: "/clients/rsa.webp" },
+  { key: "tabaany", src: null },
+] as const;
 
-export function TrackRecord() {
+/** Each digit is a 0–9 column parked on its value; TrackPanel rolls it there. */
+function RollingNumber({ value }: { value: string }) {
+  return (
+    <>
+      <span className="sr-only">{value}</span>
+      <span aria-hidden dir="ltr" className="inline-flex leading-[1.15]">
+        {[...value].map((char, i) =>
+          /\d/.test(char) ? (
+            <span key={i} className="h-[1.15em] overflow-hidden">
+              <span
+                data-digit={char}
+                className="block text-center"
+                style={{ transform: `translateY(${-10 * Number(char)}%)` }}
+              >
+                {[...Array(10).keys()].map((n) => (
+                  <span key={n} className="block">
+                    {n}
+                  </span>
+                ))}
+              </span>
+            </span>
+          ) : (
+            <span key={i} className={char === "+" ? "text-brand-400" : ""}>
+              {char}
+            </span>
+          )
+        )}
+      </span>
+    </>
+  );
+}
+
+export function TrackRecord({ t }: { t: Dictionary["track"] }) {
   return (
     <section
-      aria-label="Track record"
+      aria-label={t.label}
       className="border-b border-line bg-ink-2/40"
     >
-      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 lg:py-20">
+      <div className="mx-auto max-w-(--container-max) px-6 lg:px-10 py-16 lg:py-24">
         <ScrollReveal>
-          <dl className="grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
-            {STATS.map(({ value, label }) => (
-              <div
-                key={label}
-                className="flex flex-col-reverse gap-1.5 sm:px-6 sm:first:pl-0 lg:px-10"
-              >
-                <dt className="text-sm text-ink-fg-muted">{label}</dt>
-                <dd className="font-display text-5xl font-semibold tracking-tight text-ink-fg lg:text-6xl">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-14 lg:mt-16">
-          <h2 className="text-sm font-medium text-ink-fg-muted">
-            Organizations and products we&apos;ve built for
-          </h2>
-          <ul className="mt-5 flex flex-wrap justify-center gap-4">
-            {LOGOS.map(({ name, src }) => (
-              <li
-                key={name}
-                className="w-[calc(50%-0.5rem)] md:w-0 md:flex-1"
-              >
-                <div className="relative h-28 rounded-xl bg-paper">
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="220px"
-                    className="object-contain p-4"
-                  />
+          <TrackPanel>
+            <dl className="grid grid-cols-2 gap-px md:grid-cols-[1.7fr_1fr_1fr]">
+              {STATS.map(({ value, key }, i) => (
+                <div
+                  key={key}
+                  className={`relative flex flex-col-reverse justify-end gap-2 overflow-hidden p-5 sm:p-7 lg:p-10 ${
+                    i === 0
+                      ? "col-span-2 md:col-span-1 bg-[linear-gradient(135deg,var(--color-brand-900),var(--color-ink-2)_70%)]"
+                      : "bg-ink-2"
+                  }`}
+                >
+                  {i === 0 ? (
+                    <div className="absolute inset-0 hex-grid" aria-hidden />
+                  ) : null}
+                  <dt className="relative text-sm text-ink-fg-muted lg:text-base">
+                    {t[key]}
+                  </dt>
+                  <dd className="relative font-display text-5xl font-semibold sm:text-6xl tracking-tight text-ink-fg lg:text-7xl">
+                    <RollingNumber value={value} />
+                  </dd>
                 </div>
-                <p className="mt-2.5 text-center text-xs leading-snug text-ink-fg-muted">
-                  {name}
-                </p>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </dl>
+
+            <h2 className="bg-ink-2 px-5 py-5 sm:px-7 text-sm font-medium text-ink-fg-muted lg:px-10">
+              {t.logosTitle}
+            </h2>
+
+            <ul data-logos className="grid grid-cols-2 gap-px md:grid-cols-5">
+              {LOGOS.map(({ key, src }) => (
+                <li
+                  key={key}
+                  className="group flex flex-col items-center bg-ink-2 px-4 py-8 transition-colors duration-300 last:col-span-2 hover:bg-ink-3 md:last:col-span-1 lg:py-10"
+                >
+                  <div data-logo className="flex w-full flex-col items-center">
+                    <div className="relative flex h-24 w-full max-w-44 items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                      {src ? (
+                        <Image
+                          src={src}
+                          alt=""
+                          fill
+                          sizes="176px"
+                          className="object-contain"
+                        />
+                      ) : (
+                        <TabaanyLogo className="w-full" />
+                      )}
+                    </div>
+                    <p className="mt-5 text-center text-xs leading-snug text-ink-fg-muted transition-colors duration-300 group-hover:text-ink-fg">
+                      {t.logos[key]}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </TrackPanel>
         </ScrollReveal>
       </div>
     </section>
