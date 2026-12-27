@@ -25,15 +25,13 @@ const en = {
     ],
   },
   skip: "Skip to content",
-  splash: { enter: "ENTER", label: "404 Legend — enter the site" },
   nav: {
     about: "About",
     services: "Services",
-    process: "Process",
     projects: "Projects",
     technology: "Technology",
     contact: "Contact",
-    start: "Start a Project",
+    start: "Tell us your problem",
     home: "404 Legend — home",
     primary: "Primary",
     footer: "Footer",
@@ -41,16 +39,44 @@ const en = {
     closeMenu: "Close menu",
   },
   hero: {
-    badge: "SOFTWARE ENGINEERING STUDIO",
-    title: ["Where", "404", "Becomes", "Legend."],
+    title: "What's slowing your business down?",
     intro:
-      "We engineer custom software, digital products, and AI systems — turning complex problems into technology teams can rely on.",
-    explore: "Explore Our Work",
-    points: [
-      "Systems in production",
-      "Full-stack + AI",
-      "Architecture-first delivery",
-    ],
+      "Pick the line you've said this week. We'll show you what it costs you and what we'd build to fix it.",
+    costLabel: "What it costs you",
+    fixLabel: "What we build for you",
+    ask: "This is my problem",
+    proof: "We've built this:",
+    other: "Yours isn't here?",
+    otherLink: "Tell us about it",
+    items: {
+      payroll: {
+        quote: "Payroll takes days every month, and it still comes out wrong.",
+        cost: "Attendance sits on one device, leave is on paper, and salaries are in Excel. Every month someone matches them by hand, and every mistake becomes an argument with an employee.",
+        fix: "One system that takes the fingerprint record, applies shifts, overtime, and leave, and prepares payroll for you to review and approve.",
+      },
+      scattered: {
+        quote:
+          "Everything lives in Excel and WhatsApp, and nobody knows which file is the latest.",
+        cost: "A client payment gets forgotten, a file goes missing, and you have to ask three people to get one number.",
+        fix: "One place for your clients, projects, payments, and expenses, with permissions for each person and reports that are ready when you need them.",
+      },
+      queues: {
+        quote: "People stand in line with no idea when their turn is.",
+        cost: 'Crowding, complaints, and staff who spend the day answering "whose turn is it?" instead of serving people.',
+        fix: "Printed tickets, a screen that shows the current number, and a page where staff call the next person, all in sync.",
+      },
+      parents: {
+        quote:
+          "Student attendance and fees are in a notebook, and parents keep calling.",
+        cost: "Subscriptions slip by unpaid, and your evenings go to answering the same question from every parent.",
+        fix: "An app that records attendance by QR, tracks payments and grades, and lets parents follow their child themselves.",
+      },
+      disconnected: {
+        quote: "We type the same data into more than one system.",
+        cost: "Double the work, numbers that never match, and decisions made on old information.",
+        fix: "We connect the systems you already have, so data is entered once and shows up everywhere it's needed.",
+      },
+    },
   },
   track: {
     label: "Track record",
@@ -70,22 +96,6 @@ const en = {
     eyebrow: "ABOUT 404 LEGEND",
     title: "A software engineering studio, not a website shop.",
     body: "404 Legend builds custom software, web and mobile applications, enterprise systems, and AI-powered products for organizations that need technology they can rely on. We take a problem from first conversation to a system running in production — and stay accountable for how it holds up.",
-    problemIntro:
-      "Every hard problem starts as a 404 — something missing, broken, or unsolved.",
-    problems: [
-      "A missing piece",
-      "A broken system",
-      "A workflow no one has automated",
-      "A problem no one has solved yet",
-    ],
-    legendIntro:
-      "What we bring to it — engineering discipline and the standard we hold every build to.",
-    legend: [
-      "Production systems, not prototypes",
-      "Architecture that survives scale",
-      "Code we can hand over and support",
-      "Judgment on what to build — and what not to",
-    ],
     builtTitle: "WHAT WE'VE BUILT",
     built: [
       "Education platforms",
@@ -95,91 +105,57 @@ const en = {
     ],
   },
   services: {
-    eyebrow: "CAPABILITIES",
-    title: "What we build",
+    eyebrow: "WHAT WE DO",
+    title: "What changes in your business",
     intro:
-      "One team across the full stack — from the architecture decisions down to the last deployment.",
+      "You bring the problem. One team handles the rest, from the first conversation until your people are using the system.",
     items: {
       software: {
-        title: "Software Engineering",
+        title: "A system built around how you work",
         description:
-          "Custom systems built around real business requirements — not templates.",
+          "You don't change your work to fit a ready-made program. We build the program to fit your work.",
       },
       web: {
-        title: "Web Applications",
-        description: "Scalable, responsive, production-ready web platforms.",
+        title: "Open it from anywhere",
+        description:
+          "Your work opens in the browser on any device, with nothing to install.",
       },
       mobile: {
-        title: "Mobile Applications",
-        description: "Cross-platform and native apps that ship to real users.",
+        title: "An app in your customers' hands",
+        description: "Android and iPhone apps for your customers or your team.",
       },
       architecture: {
-        title: "System Architecture",
+        title: "Ready when you grow",
         description:
-          "APIs, databases, integrations, and infrastructure designed to scale.",
+          "We plan the system so more branches, users, and data don't mean starting over.",
       },
       automation: {
-        title: "Automation",
+        title: "Less repeated work",
         description:
-          "Repetitive workflows turned into reliable automated systems.",
+          "Reports, reminders, and data entry that eat up the day run on their own.",
       },
       ai: {
-        title: "AI & Intelligent Systems",
+        title: "AI where it saves you time",
         description:
-          "AI-powered applications, computer vision, and intelligent workflows.",
+          "Assistants that answer questions about your data, and tools that read images for you.",
       },
       integration: {
-        title: "System Integration",
+        title: "Your systems work together",
         description:
-          "Connect existing systems, APIs, databases, and third-party services.",
+          "We connect what you already use, so nobody enters the same data twice.",
       },
     },
-  },
-  process: {
-    eyebrow: "HOW WE WORK",
-    title: "Engineering process",
-    intro:
-      "Six stages, run in the open — you always know what we're on and what's next.",
-    steps: [
-      {
-        title: "Discover",
-        description:
-          "Map the real problem, constraints, and what success looks like.",
-      },
-      {
-        title: "Architect",
-        description:
-          "Design the system, data model, and integration boundaries.",
-      },
-      {
-        title: "Build",
-        description:
-          "Engineer it in reviewable increments with tests alongside.",
-      },
-      {
-        title: "Test",
-        description: "Validate against real scenarios, edge cases, and load.",
-      },
-      {
-        title: "Deploy",
-        description: "Ship to production with monitoring and a rollback path.",
-      },
-      {
-        title: "Evolve",
-        description:
-          "Maintain, optimize, and scale as the system earns its keep.",
-      },
-    ],
   },
   projects: {
     eyebrow: "OUR PROJECTS",
     title: "Real work, shipped and running.",
     intro:
-      "A selection of systems we've engineered end to end. Try the live demos, or read the technical README on GitHub.",
+      "Each of these started with someone's problem. Open the live ones and try them yourself.",
     live: "Live",
     demo: "Live demo",
     screenshot: "screenshot",
     more: "More on GitHub",
+    match: "Closest to your problem",
     hrTags: ["Attendance", "Payroll", "AI Assistant"],
     items: {
       hr: {
@@ -252,15 +228,15 @@ const en = {
   },
   contact: {
     eyebrow: "START HERE",
-    title: "Have a problem worth engineering a solution for?",
+    title: "Tell us your problem. We'll tell you how we'd fix it.",
     intro:
-      "Tell us what you're building and where it's stuck. We'll come back with how we'd approach it — scope, stack, and the risks worth knowing about.",
+      "Describe it the way you'd tell a friend, no technical terms needed. We'll come back with how we'd solve it, what it takes, and the risks worth knowing about.",
     subject: "Project inquiry — 404 Legend",
     whatsapp: "WhatsApp",
     form: {
       name: "Your name",
       nameHint: "Enter your name",
-      message: "What are you building?",
+      message: "What's the problem?",
       whatsapp: "Continue on WhatsApp",
       email: "Continue by email",
       note: "Your message opens ready to send. Nothing is sent until you press send there.",
@@ -300,15 +276,13 @@ const ar: Dictionary = {
     ],
   },
   skip: "انتقل إلى المحتوى",
-  splash: { enter: "دخول", label: `${NAME_AR} — ادخل إلى الموقع` },
   nav: {
     about: "من نحن",
     services: "خدماتنا",
-    process: "طريقة عملنا",
     projects: "مشاريعنا",
     technology: "التقنيات",
     contact: "تواصل معنا",
-    start: "ابدأ مشروعك",
+    start: "احكِ لنا مشكلتك",
     home: `${NAME_AR} — الرئيسية`,
     primary: "القائمة الرئيسية",
     footer: "روابط أسفل الصفحة",
@@ -316,16 +290,43 @@ const ar: Dictionary = {
     closeMenu: "أغلق القائمة",
   },
   hero: {
-    badge: "استوديو هندسة برمجيات",
-    title: ["حيث يتحوّل", "404", "إلى", "أسطورة."],
+    title: "إيه اللي بيعطّل شغلك؟",
     intro:
-      "نبني برمجيات مخصصة ومنتجات رقمية وأنظمة ذكاء اصطناعي، ونحوّل المشكلات المعقدة إلى تقنية يعتمد عليها فريقك.",
-    explore: "شاهد أعمالنا",
-    points: [
-      "أنظمة تعمل على أرض الواقع",
-      "تطوير متكامل وذكاء اصطناعي",
-      "نبدأ بتصميم البنية",
-    ],
+      "اختر الجملة التي قلتها هذا الأسبوع، ونريك ماذا تكلّفك وماذا نبني لحلها.",
+    costLabel: "ماذا تكلّفك",
+    fixLabel: "ماذا نبني لك",
+    ask: "دي مشكلتي",
+    proof: "نفّذنا هذا في:",
+    other: "مشكلتك ليست هنا؟",
+    otherLink: "احكِ لنا عنها",
+    items: {
+      payroll: {
+        quote: "المرتبات بتاخد أيام كل شهر، وبرضه بيطلع فيها غلط.",
+        cost: "الحضور على جهاز، والإجازات على ورق، والمرتبات في Excel. كل شهر يراجعها شخص يدويًا، وكل خطأ يتحول إلى خلاف مع موظف.",
+        fix: "نظام واحد يأخذ سجل البصمة، ويحسب الورديات والوقت الإضافي والإجازات، ويجهّز لك المرتبات لتراجعها وتعتمدها.",
+      },
+      scattered: {
+        quote: "شغلنا كله على Excel وواتساب، ومحدش عارف آخر نسخة فين.",
+        cost: "دفعة عميل تُنسى، وملف يضيع، وتسأل ثلاثة أشخاص لتعرف رقمًا واحدًا.",
+        fix: "مكان واحد لعملائك ومشاريعك ومدفوعاتك ومصروفاتك، بصلاحيات لكل شخص وتقارير جاهزة وقت ما تحتاجها.",
+      },
+      queues: {
+        quote: "الناس واقفة طوابير، ومحدش عارف دوره إمتى.",
+        cost: "زحام وشكاوى، وموظفون يقضون يومهم في الرد على سؤال «الدور على مين؟» بدل خدمة الناس.",
+        fix: "تذاكر مطبوعة، وشاشة تعرض الرقم الحالي، وصفحة ينادي منها الموظف الدور التالي، وكلها متزامنة.",
+      },
+      parents: {
+        quote:
+          "حضور الطلبة ومصاريفهم في كشكول، وأولياء الأمور مابيبطلوش اتصال.",
+        cost: "اشتراكات لا تُدفع دون أن تنتبه، ووقتك يضيع في الرد على السؤال نفسه من كل ولي أمر.",
+        fix: "تطبيق يسجل الحضور بـ QR، ويتابع المدفوعات والدرجات، ويتيح لولي الأمر أن يتابع ابنه بنفسه.",
+      },
+      disconnected: {
+        quote: "بنكتب نفس البيانات في أكتر من سيستم.",
+        cost: "مجهود مضاعف، وأرقام لا تتطابق، وقرارات مبنية على معلومات قديمة.",
+        fix: "نربط الأنظمة التي لديك بالفعل، فتُكتب البيانات مرة واحدة وتظهر في كل مكان تحتاجها فيه.",
+      },
+    },
   },
   track: {
     label: "أرقامنا وعملاؤنا",
@@ -345,20 +346,6 @@ const ar: Dictionary = {
     eyebrow: `عن ${NAME_AR}`,
     title: "استوديو هندسة برمجيات، لا مجرد شركة تصميم مواقع.",
     body: `نبني في ${NAME_AR} برمجيات مخصصة، وتطبيقات ويب وموبايل، وأنظمة مؤسسات، ومنتجات بالذكاء الاصطناعي للجهات التي تحتاج إلى تقنية تعتمد عليها. نرافق المشكلة من أول محادثة حتى يعمل النظام فعليًا، ونبقى مسؤولين عن أدائه بعد ذلك.`,
-    problemIntro: "كل مشكلة صعبة تبدأ كـ 404: شيء ناقص، أو معطّل، أو بلا حل.",
-    problems: [
-      "جزء ناقص",
-      "نظام معطّل",
-      "عمل يدوي لم يؤتمته أحد",
-      "مشكلة لم يحلها أحد بعد",
-    ],
-    legendIntro: "ما نضيفه نحن: انضباط هندسي، ومعيار نلتزم به في كل ما نبنيه.",
-    legend: [
-      "أنظمة تعمل فعليًا، لا نماذج أولية",
-      "بنية تتحمّل النمو",
-      "كود يمكن تسليمه ودعمه",
-      "رأي واضح فيما يستحق البناء وما لا يستحق",
-    ],
     builtTitle: "ما بنيناه",
     built: [
       "منصات تعليمية",
@@ -368,80 +355,56 @@ const ar: Dictionary = {
     ],
   },
   services: {
-    eyebrow: "خدماتنا",
-    title: "ماذا نبني",
-    intro: "فريق واحد يتولى العمل كله، من قرارات البنية حتى آخر خطوة في النشر.",
+    eyebrow: "ماذا نقدم",
+    title: "ماذا سيتغير في عملك",
+    intro:
+      "عليك المشكلة، وعلى فريق واحد كل الباقي، من أول محادثة حتى يستخدم فريقك النظام.",
     items: {
       software: {
-        title: "هندسة البرمجيات",
-        description: "أنظمة مخصصة مبنية على احتياج عملك الحقيقي، لا على قوالب جاهزة.",
+        title: "نظام على مقاس عملك",
+        description:
+          "لن تغيّر طريقة عملك لتناسب برنامجًا جاهزًا، بل نبني البرنامج ليناسبك.",
       },
       web: {
-        title: "تطبيقات الويب",
-        description: "منصات ويب جاهزة للتشغيل، تناسب كل الشاشات وتتوسع معك.",
+        title: "افتحه من أي مكان",
+        description: "عملك يفتح من المتصفح على أي جهاز، دون تثبيت أي شيء.",
       },
       mobile: {
-        title: "تطبيقات الموبايل",
-        description: "تطبيقات أندرويد وآيفون تصل إلى مستخدمين حقيقيين.",
+        title: "تطبيق في يد عملائك",
+        description: "تطبيقات أندرويد وآيفون لعملائك أو لفريقك.",
       },
       architecture: {
-        title: "تصميم بنية الأنظمة",
-        description: "واجهات برمجية وقواعد بيانات وتكاملات وبنية تحتية مصممة للتوسع.",
+        title: "جاهز عندما تكبر",
+        description:
+          "نخطط النظام بحيث لا تبدأ من الصفر كلما زادت الفروع والمستخدمون والبيانات.",
       },
       automation: {
-        title: "الأتمتة",
-        description: "نحوّل الأعمال المتكررة إلى أنظمة تلقائية يُعتمد عليها.",
+        title: "عمل مكرر أقل",
+        description:
+          "التقارير والتذكيرات وإدخال البيانات التي تأكل يومك تعمل وحدها.",
       },
       ai: {
-        title: "الذكاء الاصطناعي والأنظمة الذكية",
-        description: "تطبيقات بالذكاء الاصطناعي، ورؤية حاسوبية، وسير عمل ذكي.",
+        title: "ذكاء اصطناعي يوفر وقتك",
+        description:
+          "مساعد يجيب عن أسئلتك من بياناتك، وأدوات تقرأ الصور بدلًا منك.",
       },
       integration: {
-        title: "ربط الأنظمة",
-        description: "نربط أنظمتك الحالية بالواجهات البرمجية وقواعد البيانات والخدمات الخارجية.",
+        title: "أنظمتك تعمل معًا",
+        description:
+          "نربط ما تستخدمه بالفعل، فلا يكتب أحد البيانات نفسها مرتين.",
       },
     },
-  },
-  process: {
-    eyebrow: "كيف نعمل",
-    title: "خطوات العمل",
-    intro: "ست مراحل واضحة، تعرف فيها دائمًا أين وصلنا وما الخطوة التالية.",
-    steps: [
-      {
-        title: "الفهم",
-        description: "نحدد المشكلة الحقيقية والقيود وشكل النجاح.",
-      },
-      {
-        title: "التصميم",
-        description: "نصمم النظام ونموذج البيانات ونقاط الربط.",
-      },
-      {
-        title: "البناء",
-        description: "ننفذ على أجزاء يمكن مراجعتها، ومعها اختباراتها.",
-      },
-      {
-        title: "الاختبار",
-        description: "نتحقق من الحالات الواقعية والاستثنائية وضغط الاستخدام.",
-      },
-      {
-        title: "النشر",
-        description: "نطلق النظام مع مراقبة مستمرة وخطة للرجوع عند الحاجة.",
-      },
-      {
-        title: "التطوير",
-        description: "نصون النظام ونحسّنه ونوسّعه كلما كبر عملك.",
-      },
-    ],
   },
   projects: {
     eyebrow: "مشاريعنا",
     title: "أعمال حقيقية، مُسلَّمة وتعمل.",
     intro:
-      "مجموعة من الأنظمة التي بنيناها من البداية إلى النهاية. جرّب النسخ الحية، أو اقرأ التفاصيل التقنية على GitHub.",
+      "كل نظام هنا بدأ بمشكلة عند شخص ما. افتح الأنظمة التي تعمل الآن وجرّبها بنفسك.",
     live: "يعمل الآن",
     demo: "جرّبه الآن",
     screenshot: "صورة من النظام",
     more: "المزيد على GitHub",
+    match: "الأقرب لمشكلتك",
     hrTags: ["الحضور", "المرتبات", "مساعد ذكي"],
     items: {
       hr: {
@@ -513,15 +476,15 @@ const ar: Dictionary = {
   },
   contact: {
     eyebrow: "ابدأ من هنا",
-    title: "لديك مشكلة تستحق حلًا هندسيًا؟",
+    title: "احكِ لنا مشكلتك، ونقول لك كيف نحلها.",
     intro:
-      "احكِ لنا ماذا تبني وأين توقفت، وسنرد عليك بتصورنا للحل: نطاق العمل، والتقنيات، والمخاطر التي يجب أن تعرفها.",
+      "اكتبها كما تحكيها لصديق، دون مصطلحات تقنية. وسنرد عليك بطريقة الحل، وما يحتاجه، والمخاطر التي يجب أن تعرفها.",
     subject: "استفسار عن مشروع — 404 Legend",
     whatsapp: "واتساب",
     form: {
       name: "الاسم",
       nameHint: "اكتب اسمك",
-      message: "ما الذي تريد بناءه؟",
+      message: "ما المشكلة؟",
       whatsapp: "أكمل على واتساب",
       email: "أكمل بالبريد الإلكتروني",
       note: "ستُفتح رسالتك جاهزة للإرسال، ولن يُرسل شيء حتى تضغط إرسال هناك.",

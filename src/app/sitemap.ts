@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: { languages },
     })),
-    ...["about", "services", "process", "projects", "technology", "contact"].map(
+    ...["projects", "services", "about", "technology", "contact"].map(
       (section) => ({
         url: `${SITE.url}/#${section}`,
         lastModified,

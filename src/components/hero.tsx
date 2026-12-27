@@ -1,24 +1,17 @@
-import Link from "next/link";
-import { ArrowRight, ArrowDownRight } from "lucide-react";
-import { HeroMark } from "@/components/hero-mark";
 import { HeroIntro } from "@/components/hero-intro";
-import { MagneticButton } from "@/components/magnetic-button";
+import { HeroMark } from "@/components/hero-mark";
+import { ProblemPicker } from "@/components/problem-picker";
 import type { Dictionary } from "@/lib/i18n";
 
 export function Hero({
   t,
-  start,
+  projects,
 }: {
   t: Dictionary["hero"];
-  start: string;
+  projects: Dictionary["projects"]["items"];
 }) {
-  const [where, notFound, becomes, legend] = t.title;
-
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden border-b border-line"
-    >
+    <section id="top" className="relative overflow-hidden border-b border-line">
       <div className="absolute inset-0 hex-grid opacity-50" aria-hidden />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 h-[36rem] w-[36rem] rounded-full opacity-25 blur-3xl"
@@ -28,75 +21,33 @@ export function Hero({
         }}
         aria-hidden
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink" aria-hidden />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink"
+        aria-hidden
+      />
+      <HeroMark />
 
       <HeroIntro>
-        <div className="relative mx-auto max-w-(--container-max) px-6 lg:px-10 pt-40 pb-28 lg:pt-48 lg:pb-36">
-          <div className="max-w-3xl">
-            <div
-              data-reveal
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/80 px-3.5 py-1.5 font-mono text-xs tracking-wide text-brand-300"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-              {t.badge}
-            </div>
-
-            <h1
-              data-reveal
-              className="mt-7 font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-ink-fg"
-            >
-              {where} <span className="text-gradient-brand">{notFound}</span>{" "}
-              {becomes} <span className="text-gradient-brand">{legend}</span>
+        <div className="relative mx-auto grid max-w-(--container-max) gap-10 px-6 pt-28 pb-16 lg:min-h-svh lg:grid-cols-[1fr_1.25fr] lg:items-start lg:content-start lg:gap-16 lg:px-10 lg:pt-[max(8rem,22svh)] lg:pb-20">
+          <div data-reveal>
+            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink-fg sm:text-5xl lg:text-6xl">
+              {t.title}
             </h1>
-
-            <p
-              data-reveal
-              className="mt-6 text-lg leading-relaxed text-ink-fg-muted max-w-xl"
-            >
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-fg-muted">
               {t.intro}
             </p>
+          </div>
 
-            <div data-reveal className="mt-8 flex flex-wrap items-center gap-4">
-              <MagneticButton>
-                <Link
-                  href="#contact"
-                  className="group inline-flex items-center gap-2 rounded-md bg-brand-500 hover:bg-brand-400 transition-colors px-5 py-3 text-sm font-medium text-white"
-                >
-                  {start}
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                  />
-                </Link>
-              </MagneticButton>
-              <Link
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-md border border-line px-5 py-3 text-sm font-medium text-ink-fg hover:border-brand-400/60 hover:text-brand-200 transition-colors"
-              >
-                {t.explore}
-                <ArrowDownRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                />
-              </Link>
-            </div>
-
-            <ul
-              data-reveal
-              className="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs tracking-wide text-ink-fg-muted"
-            >
-              {t.points.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-brand-400" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div data-reveal>
+            <ProblemPicker
+              t={t}
+              projectNames={Object.fromEntries(
+                Object.entries(projects).map(([key, { name }]) => [key, name]),
+              )}
+            />
           </div>
         </div>
       </HeroIntro>
-
-      <HeroMark />
     </section>
   );
 }

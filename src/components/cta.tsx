@@ -4,7 +4,13 @@ import { ContactForm } from "@/components/contact-form";
 import type { Dictionary } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
-export function CTA({ t }: { t: Dictionary["contact"] }) {
+export function CTA({
+  t,
+  problems,
+}: {
+  t: Dictionary["contact"];
+  problems: Dictionary["hero"]["items"];
+}) {
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(t.subject)}`;
 
   return (
@@ -34,7 +40,7 @@ export function CTA({ t }: { t: Dictionary["contact"] }) {
             {t.intro}
           </p>
 
-          <ContactForm t={t.form} />
+          <ContactForm t={t.form} problems={problems} />
 
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-sm text-ink-fg-muted">
             <Link

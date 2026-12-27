@@ -141,15 +141,6 @@ html:lang(ar) {
   background-size: 56px 97px;
 }
 
-.line-draw {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-[dir="rtl"] .line-draw {
-  transform-origin: right;
-}
-
 .animate-pulse-slow {
   animation: pulse-slow 6s ease-in-out infinite;
 }
@@ -211,4 +202,24 @@ html:lang(ar) {
   95% {
     transform: scaleY(0.08);
   }
+}
+
+/* Smooth open/close where supported; other browsers just switch */
+.problem {
+  interpolate-size: allow-keywords;
+}
+
+.problem::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 0.35s ease,
+    opacity 0.35s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+.problem[open]::details-content {
+  height: auto;
+  opacity: 1;
 }

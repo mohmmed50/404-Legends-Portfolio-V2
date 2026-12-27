@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-let registered = false;
+import { onEnter } from "@/lib/on-enter";
 
 type ScrollRevealProps = {
   children: ReactNode;
@@ -22,43 +20,29 @@ export function ScrollReveal({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!registered) {
-      gsap.registerPlugin(ScrollTrigger);
-      registered = true;
-    }
-
     const el = ref.current;
     if (!el) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(el, { opacity: 1, y: 0 });
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          delay,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-    }, ref);
+    gsap.set(el, { opacity: 0, y });
+    const stop = onEnter(el, () => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        delay,
+        ease: "power2.out",
+      });
+    });
 
-    return () => ctx.revert();
+    return () => {
+      stop();
+      gsap.killTweensOf(el);
+    };
   }, [delay, y]);
 
   return (

@@ -1,9 +1,8 @@
 import { NavBar } from "@/components/nav-bar";
-import { Splash } from "@/components/splash";
 import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
+import { ProblemProvider } from "@/components/problem-context";
 import { Services } from "@/components/services";
-import { Process } from "@/components/process";
 import { OurProjects } from "@/components/our-projects";
 import { Technology } from "@/components/technology";
 import { CTA } from "@/components/cta";
@@ -66,18 +65,18 @@ export function HomePage({ lang }: { lang: Lang }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)) }}
       />
-      <Splash t={t.splash} />
       <NavBar lang={lang} t={t.nav} />
-      <main id="main" className="flex-1">
-        <Hero t={t.hero} start={t.nav.start} />
-        <TrackRecord t={t.track} />
-        <About t={t.about} />
-        <Services t={t.services} />
-        <Process t={t.process} />
-        <OurProjects t={t.projects} />
-        <Technology t={t.technology} />
-        <CTA t={t.contact} />
-      </main>
+      <ProblemProvider>
+        <main id="main" className="flex-1">
+          <Hero t={t.hero} projects={t.projects.items} />
+          <TrackRecord t={t.track} />
+          <OurProjects t={t.projects} />
+          <Services t={t.services} />
+          <About t={t.about} />
+          <Technology t={t.technology} />
+          <CTA t={t.contact} problems={t.hero.items} />
+        </main>
+      </ProblemProvider>
       <Footer t={t} />
     </>
   );

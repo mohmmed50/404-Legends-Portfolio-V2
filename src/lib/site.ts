@@ -15,10 +15,4 @@ export const SITE = {
   },
 } as const;
 
-export const NAV_SECTIONS = [
-  "about",
-  "services",
-  "process",
-  "projects",
-  "technology",
-] as const;
+export const NAV_SECTIONS = ["projects", "services", "about", "technology"] as const;

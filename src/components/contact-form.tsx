@@ -1,7 +1,8 @@
 "use client";
 
-import type { SubmitEvent } from "react";
+import { useEffect, useRef, type SubmitEvent } from "react";
 import { Mail, MessageCircle } from "lucide-react";
+import { useProblem } from "@/components/problem-context";
 import type { Dictionary } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
@@ -23,11 +24,32 @@ function handleSubmit(event: SubmitEvent<HTMLFormElement>, t: FormText) {
     const subject = encodeURIComponent(`${t.subjectFrom} ${name}`);
     window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${text}`;
   } else {
-    window.open(`${SITE.whatsapp}?text=${text}`, "_blank", "noopener,noreferrer");
+    window.open(
+      `${SITE.whatsapp}?text=${text}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   }
 }
 
-export function ContactForm({ t }: { t: FormText }) {
+export function ContactForm({
+  t,
+  problems,
+}: {
+  t: FormText;
+  problems: Dictionary["hero"]["items"];
+}) {
+  const { picked } = useProblem();
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const prefillRef = useRef("");
+
+  // Starts the message with the picked problem, but never over the visitor's own words.
+  useEffect(() => {
+    const field = messageRef.current;
+    if (!field || !picked || field.value !== prefillRef.current) return;
+    field.value = prefillRef.current = `${problems[picked].quote}\n`;
+  }, [picked, problems]);
+
   return (
     <form
       onSubmit={(event) => handleSubmit(event, t)}
@@ -48,6 +70,7 @@ export function ContactForm({ t }: { t: FormText }) {
       <label className="mt-5 block text-sm font-medium text-ink-fg">
         {t.message}
         <textarea
+          ref={messageRef}
           name="message"
           required
           minLength={10}
@@ -76,9 +99,7 @@ export function ContactForm({ t }: { t: FormText }) {
           {t.email}
         </button>
       </div>
-      <p className="mt-3 text-center text-xs text-ink-fg-muted">
-        {t.note}
-      </p>
+      <p className="mt-3 text-center text-xs text-ink-fg-muted">{t.note}</p>
     </form>
   );
 }

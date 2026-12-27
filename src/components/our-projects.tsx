@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectSlot } from "@/components/problem-context";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -90,79 +91,87 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
-            <ScrollReveal key={project.key} delay={(i % 3) * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60">
-                <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
-                  <Image
-                    src={project.image}
-                    alt={`${t.items[project.key].name} — ${t.screenshot}`}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  {project.live ? (
-                    <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-brand-200 backdrop-blur-sm">
-                      <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-                      {t.live}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-lg font-semibold text-ink-fg">
-                    {t.items[project.key].name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
-                    {t.items[project.key].description}
-                  </p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5 pt-0.5">
-                    {(project.key === "hr" ? t.hrTags : project.tags).map((tag) => (
-                      <li
-                        key={tag}
-                        dir="auto"
-                        className="rounded-md border border-line bg-ink-3 px-2 py-0.5 font-mono text-[0.7rem] text-steel-400"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
+            <ProjectSlot
+              key={project.key}
+              project={project.key}
+              badge={t.match}
+            >
+              <ScrollReveal className="h-full" delay={(i % 3) * 0.06}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60">
+                  <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
+                    <Image
+                      src={project.image}
+                      alt={`${t.items[project.key].name} — ${t.screenshot}`}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
                     {project.live ? (
-                      <Link
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${t.items[project.key].name} — ${t.demo}`}
-                        className={LINK_CLASS}
-                      >
-                        {t.demo}
-                        <ArrowUpRight
-                          size={14}
-                          aria-hidden
-                          className="rtl:-scale-x-100"
-                        />
-                      </Link>
-                    ) : null}
-                    {project.repo ? (
-                      <Link
-                        href={repoHref(project.repo)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${t.items[project.key].name} — GitHub`}
-                        className={LINK_CLASS}
-                      >
-                        GitHub
-                        <ArrowUpRight
-                          size={14}
-                          aria-hidden
-                          className="rtl:-scale-x-100"
-                        />
-                      </Link>
+                      <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-brand-200 backdrop-blur-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+                        {t.live}
+                      </span>
                     ) : null}
                   </div>
-                </div>
-              </article>
-            </ScrollReveal>
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-lg font-semibold text-ink-fg">
+                      {t.items[project.key].name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
+                      {t.items[project.key].description}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5 pt-0.5">
+                      {(project.key === "hr" ? t.hrTags : project.tags).map(
+                        (tag) => (
+                          <li
+                            key={tag}
+                            dir="auto"
+                            className="rounded-md border border-line bg-ink-3 px-2 py-0.5 font-mono text-[0.7rem] text-steel-400"
+                          >
+                            {tag}
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                    <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                      {project.live ? (
+                        <Link
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${t.items[project.key].name} — ${t.demo}`}
+                          className={LINK_CLASS}
+                        >
+                          {t.demo}
+                          <ArrowUpRight
+                            size={14}
+                            aria-hidden
+                            className="rtl:-scale-x-100"
+                          />
+                        </Link>
+                      ) : null}
+                      {project.repo ? (
+                        <Link
+                          href={repoHref(project.repo)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${t.items[project.key].name} — GitHub`}
+                          className={LINK_CLASS}
+                        >
+                          GitHub
+                          <ArrowUpRight
+                            size={14}
+                            aria-hidden
+                            className="rtl:-scale-x-100"
+                          />
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            </ProjectSlot>
           ))}
         </div>
 

@@ -99,7 +99,7 @@ export function SiteDocument({
     >
       <body className="min-h-full flex flex-col bg-ink text-ink-fg">
         <noscript>
-          <style>{`[data-splash]{display:none !important}[style*="opacity"]{opacity:1 !important}`}</style>
+          <style>{`[style*="opacity"]{opacity:1 !important}`}</style>
         </noscript>
         <a
           href="#main"

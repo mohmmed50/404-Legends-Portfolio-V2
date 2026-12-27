@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onEnter } from "@/lib/on-enter";
 
 // How far the pupil can travel inside the eye, in SVG units.
 const GAZE_X = 24;
@@ -18,38 +18,45 @@ export function TrackPanel({ children }: { children: ReactNode }) {
     const pupil = panel?.querySelector("[data-pupil]");
     if (!panel || !eye || !pupil) return;
 
-    gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const ctx = gsap.context(() => {
-      if (reduced) return;
+    const digits = gsap.utils.toArray<HTMLElement>(
+      panel.querySelectorAll("[data-digit]"),
+    );
+    const logos = panel.querySelectorAll("[data-logo]");
+    const stops: (() => void)[] = [];
 
-      gsap.utils.toArray<HTMLElement>("[data-digit]").forEach((column, i) => {
-        gsap.fromTo(
-          column,
-          { yPercent: 0, y: 0 },
-          {
-            yPercent: -10 * Number(column.dataset.digit),
-            duration: 1.6,
-            delay: i * 0.08,
-            ease: "power3.inOut",
-            scrollTrigger: { trigger: panel, start: "top 80%", once: true },
-          }
-        );
-      });
+    if (!reduced) {
+      gsap.set(digits, { yPercent: 0, y: 0 });
+      stops.push(
+        onEnter(panel, () => {
+          digits.forEach((column, i) => {
+            gsap.to(column, {
+              yPercent: -10 * Number(column.dataset.digit),
+              duration: 1.6,
+              delay: i * 0.08,
+              ease: "power3.inOut",
+            });
+          });
+        }),
+      );
 
-      gsap.from("[data-logo]", {
-        opacity: 0,
-        y: 28,
-        scale: 0.85,
-        duration: 0.7,
-        stagger: 0.09,
-        ease: "back.out(1.6)",
-        scrollTrigger: { trigger: "[data-logos]", start: "top 88%", once: true },
-      });
-    }, ref);
+      gsap.set(logos, { opacity: 0, y: 28, scale: 0.85 });
+      stops.push(
+        onEnter(logos[0], () => {
+          gsap.to(logos, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            stagger: 0.09,
+            ease: "back.out(1.6)",
+          });
+        }),
+      );
+    }
 
     const duration = reduced ? 0 : 0.35;
     const lookX = gsap.quickTo(pupil, "x", { duration, ease: "power3" });
@@ -89,8 +96,8 @@ export function TrackPanel({ children }: { children: ReactNode }) {
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("scroll", update);
-      gsap.killTweensOf(pupil);
-      ctx.revert();
+      stops.forEach((stop) => stop());
+      gsap.killTweensOf([pupil, ...digits, ...logos]);
     };
   }, []);
 
