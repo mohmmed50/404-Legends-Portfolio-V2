@@ -55,7 +55,7 @@ export function NavBar() {
         <Link
           href="#top"
           className="flex items-center gap-2.5 shrink-0"
-          aria-label="404 Legends — home"
+          aria-label="404 Legend — home"
         >
           <Image
             src="/brand/mark.png"
@@ -66,7 +66,7 @@ export function NavBar() {
             className="h-8 w-8"
           />
           <span className="font-display font-semibold text-[1.05rem] tracking-tight text-ink-fg">
-            404 <span className="text-brand-400">LEGENDS</span>
+            404 <span className="text-brand-400">LEGEND</span>
           </span>
         </Link>
 

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "system architecture",
     "AI solutions",
     "automation",
-    "404 Legends",
+    "404 Legend",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,

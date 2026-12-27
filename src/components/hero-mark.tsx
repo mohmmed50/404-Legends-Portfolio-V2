@@ -66,12 +66,10 @@ export function HeroMark() {
     >
       <Image
         ref={imgRef}
-        src="/brand/mark-1024.png"
+        src="/brand/mark.svg"
         alt=""
         width={832}
         height={832}
-        sizes="416px"
-        quality={90}
         priority
         className="h-[26rem] w-[26rem] opacity-90 drop-shadow-[0_0_60px_rgba(21,84,217,0.35)]"
       />

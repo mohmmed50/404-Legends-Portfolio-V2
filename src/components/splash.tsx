@@ -122,7 +122,7 @@ export function Splash() {
     >
       <div ref={markRef} style={{ opacity: 0 }} aria-hidden>
         <Image
-          src="/brand/mark-1024.png"
+          src="/brand/mark.svg"
           alt=""
           width={420}
           height={420}
@@ -139,7 +139,7 @@ export function Splash() {
       >
         <span>ENTER</span>
         <span className="h-8 w-px bg-line transition-colors group-hover:bg-brand-400" />
-        <span className="sr-only">404 Legends — enter the site</span>
+        <span className="sr-only">404 Legend — enter the site</span>
       </button>
     </div>
   );

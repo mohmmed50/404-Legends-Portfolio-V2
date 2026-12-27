@@ -14,13 +14,30 @@ type Project = {
   name: string;
   description: string;
   tags: string[];
-  repo: string;
+  /** Omit when the source is private; `live` must then be set. */
+  repo?: string;
   image?: string;
   icon?: typeof ClipboardList;
   live?: string;
 };
 
 const PROJECTS: Project[] = [
+  {
+    name: "HR System",
+    description:
+      "HR platform for factories and companies: fingerprint attendance, shifts, overtime, leave, approvals, and payroll. The link opens a product tour with sample data.",
+    tags: ["Attendance", "Payroll", "AI Assistant"],
+    image: "/projects/hr-system.png",
+    live: "https://hr-system-ten-tawny.vercel.app",
+  },
+  {
+    name: "Tabaany",
+    description:
+      "App for private tutors in Egypt: QR attendance, subscriptions, payments, and grades, with parents following along. The demo runs on sample data.",
+    tags: ["Flutter", "Android", "Web"],
+    image: "/projects/tabaany.jpg",
+    live: "https://tabaany.404legend.space",
+  },
   {
     name: "RSA Academy",
     description:
@@ -29,15 +46,6 @@ const PROJECTS: Project[] = [
     repo: "RSA-Acadamy",
     image: "/projects/rsa-academy.png",
     live: "https://rsa-academy-theta.vercel.app",
-  },
-  {
-    name: "Afro Egypt — Factory Workforce",
-    description:
-      "Workforce management platform for a factory client: attendance, overtime, payroll, and labor-cost tracking across four role-based logins.",
-    tags: ["Next.js", "TypeScript", "shadcn/ui"],
-    repo: "Afro-Egypt-attendance-system",
-    image: "/projects/afro-egypt-attendance.png",
-    live: "https://afro-egypt-attendance-system.vercel.app",
   },
   {
     name: "ZNU Queue & Ticket System",
@@ -51,11 +59,10 @@ const PROJECTS: Project[] = [
   {
     name: "Internal Management System",
     description:
-      "404 Legends' own internal tool for running the studio — clients, projects, payments, expenses, and project files, built and used in-house.",
+      "404 Legend's own internal tool for running the studio — clients, projects, payments, expenses, and project files, built and used in-house.",
     tags: ["Next.js", "Prisma", "PostgreSQL"],
     repo: "system-Mangment",
     image: "/projects/system-management.png",
-    live: "https://system-mangment-404.vercel.app",
   },
   {
     name: "Wedding Invitation",
@@ -108,9 +115,12 @@ const PROJECTS: Project[] = [
   },
 ];
 
-function projectHref(project: Project) {
-  return `https://github.com/${GITHUB_ORG}/${project.repo}#readme`;
+function repoHref(repo: string) {
+  return `https://github.com/${GITHUB_ORG}/${repo}#readme`;
 }
+
+const LINK_CLASS =
+  "inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-medium text-ink-fg transition-colors hover:border-brand-400/60 hover:text-brand-200";
 
 export function OurProjects() {
   return (
@@ -124,20 +134,15 @@ export function OurProjects() {
             Real work, shipped and running.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-ink-fg-muted">
-            A selection of systems we&apos;ve engineered end to end. Open any
-            project to read its full technical README on GitHub.
+            A selection of systems we&apos;ve engineered end to end. Try the
+            live demos, or read the technical README on GitHub.
           </p>
         </ScrollReveal>
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
-            <ScrollReveal key={project.repo} delay={(i % 3) * 0.06}>
-              <Link
-                href={projectHref(project)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60"
-              >
+            <ScrollReveal key={project.name} delay={(i % 3) * 0.06}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60">
                 <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
                   {project.image ? (
                     <Image
@@ -168,15 +173,9 @@ export function OurProjects() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-sm font-semibold text-ink-fg">
-                      {project.name}
-                    </h3>
-                    <ArrowUpRight
-                      size={16}
-                      className="mt-0.5 shrink-0 text-ink-fg-muted transition-colors group-hover:text-brand-300"
-                    />
-                  </div>
+                  <h3 className="text-sm font-semibold text-ink-fg">
+                    {project.name}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
                     {project.description}
                   </p>
@@ -190,8 +189,34 @@ export function OurProjects() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                    {project.live ? (
+                      <Link
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.name} live demo`}
+                        className={LINK_CLASS}
+                      >
+                        Live demo
+                        <ArrowUpRight size={14} aria-hidden />
+                      </Link>
+                    ) : null}
+                    {project.repo ? (
+                      <Link
+                        href={repoHref(project.repo)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.name} on GitHub`}
+                        className={LINK_CLASS}
+                      >
+                        GitHub
+                        <ArrowUpRight size={14} aria-hidden />
+                      </Link>
+                    ) : null}
+                  </div>
                 </div>
-              </Link>
+              </article>
             </ScrollReveal>
           ))}
         </div>

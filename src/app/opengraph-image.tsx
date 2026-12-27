@@ -79,7 +79,7 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex", fontWeight: 600, color: "#f2f3f5" }}>
-            404&nbsp;<span style={{ color: "#3d78ee" }}>LEGENDS</span>
+            404&nbsp;<span style={{ color: "#3d78ee" }}>LEGEND</span>
           </div>
           <div style={{ display: "flex" }}>{SITE.domain}</div>
         </div>

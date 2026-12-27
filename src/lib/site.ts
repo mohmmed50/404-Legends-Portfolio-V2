@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "404 Legends",
+  name: "404 Legend",
   domain: "404legend.space",
   url: "https://404legend.space",
   email: "info@404legend.space",
@@ -7,9 +7,9 @@ export const SITE = {
   whatsapp: "https://wa.me/201150386690",
   tagline: "Where 404 Becomes Legend.",
   description:
-    "404 Legends is a software engineering studio. We turn complex problems into reliable software systems — custom software, web and mobile applications, enterprise systems, automation, and AI-powered solutions.",
+    "404 Legend is a software engineering studio. We turn complex problems into reliable software systems — custom software, web and mobile applications, enterprise systems, automation, and AI-powered solutions.",
   socials: {
-    github: "https://github.com/organizations/404Leg3nd",
+    github: "https://github.com/404Leg3nd",
     facebook: "https://www.facebook.com/profile.php?id=61593320624652",
     linkedin: "https://www.linkedin.com/company/146294985",
   },

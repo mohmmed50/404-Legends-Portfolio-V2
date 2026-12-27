@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { MagneticButton } from "@/components/magnetic-button";
+import { ContactForm } from "@/components/contact-form";
 import { SITE } from "@/lib/site";
 
 const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent(
-  "Project inquiry — 404 Legends"
+  "Project inquiry — 404 Legend"
 )}`;
 
 export function CTA() {
@@ -38,30 +37,7 @@ export function CTA() {
             and the risks worth knowing about.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton>
-              <Link
-                href={MAILTO}
-                className="group inline-flex items-center gap-2 rounded-md bg-brand-500 hover:bg-brand-400 transition-colors px-6 py-3.5 text-sm font-medium text-white"
-              >
-                Start a Project
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </Link>
-            </MagneticButton>
-            <Link
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-md border border-line px-6 py-3.5 text-sm font-medium text-ink-fg hover:border-brand-400/60 hover:text-brand-200 transition-colors"
-            >
-              See the work first
-              <ArrowUpRight
-                size={16}
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
-          </div>
+          <ContactForm />
 
           <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-sm text-ink-fg-muted">
             <Link

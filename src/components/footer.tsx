@@ -50,9 +50,9 @@ function LinkedinMark({ className }: { className?: string }) {
 }
 
 const SOCIALS = [
-  { href: SITE.socials.github, label: "404 Legends on GitHub", Mark: GithubMark },
-  { href: SITE.socials.facebook, label: "404 Legends on Facebook", Mark: FacebookMark },
-  { href: SITE.socials.linkedin, label: "404 Legends on LinkedIn", Mark: LinkedinMark },
+  { href: SITE.socials.github, label: "404 Legend on GitHub", Mark: GithubMark },
+  { href: SITE.socials.facebook, label: "404 Legend on Facebook", Mark: FacebookMark },
+  { href: SITE.socials.linkedin, label: "404 Legend on LinkedIn", Mark: LinkedinMark },
 ] as const;
 
 export function Footer() {
@@ -70,7 +70,7 @@ export function Footer() {
                 className="h-7 w-7"
               />
               <span className="font-display font-semibold text-base text-ink-fg">
-                404 <span className="text-brand-400">LEGENDS</span>
+                404 <span className="text-brand-400">LEGEND</span>
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-ink-fg-muted">
@@ -80,7 +80,7 @@ export function Footer() {
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 href={`mailto:${SITE.email}`}
-                aria-label="Email 404 Legends"
+                aria-label="Email 404 Legend"
                 className="inline-flex h-9 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <Mail size={16} />
@@ -90,7 +90,7 @@ export function Footer() {
                 href={SITE.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Message 404 Legends on WhatsApp"
+                aria-label="Message 404 Legend on WhatsApp"
                 className="inline-flex h-9 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink-fg-muted transition-colors hover:border-brand-400/60 hover:text-brand-200"
               >
                 <WhatsappMark />
