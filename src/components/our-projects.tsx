@@ -14,6 +14,8 @@ type Project = {
   repo?: string;
   image: string;
   live?: string;
+  /** Fills a whole row, so the grid has no empty cells. */
+  wide?: boolean;
 };
 
 const PROJECTS: Project[] = [
@@ -56,6 +58,13 @@ const PROJECTS: Project[] = [
     image: "/projects/wedding-invitation.png",
     live: "https://wedding-invitation1-one.vercel.app",
   },
+  {
+    key: "karma",
+    tags: ["HTML", "CSS", "JavaScript"],
+    image: "/projects/karma-electronics.png",
+    live: "https://karma-store.404legend.space",
+    wide: true,
+  },
 ];
 
 const MORE_PROJECTS = [
@@ -95,15 +104,28 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
               key={project.key}
               project={project.key}
               badge={t.match}
+              className={project.wide ? "sm:col-span-full" : ""}
             >
               <ScrollReveal className="h-full" delay={(i % 3) * 0.06}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60">
-                  <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
+                <article
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 transition-colors hover:border-brand-400/60 ${
+                    project.wide ? "sm:flex-row" : ""
+                  }`}
+                >
+                  <div
+                    className={`relative aspect-16/10 overflow-hidden bg-ink-3 ${
+                      project.wide ? "sm:w-1/2 sm:shrink-0" : ""
+                    }`}
+                  >
                     <Image
                       src={project.image}
                       alt={`${t.items[project.key].name} — ${t.screenshot}`}
                       fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      sizes={
+                        project.wide
+                          ? "(min-width: 640px) 50vw, 100vw"
+                          : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      }
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                     {project.live ? (
@@ -114,7 +136,9 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
                     ) : null}
                   </div>
 
-                  <div className="flex flex-1 flex-col p-5">
+                  <div
+                    className={`flex flex-1 flex-col p-5 ${project.wide ? "lg:p-8" : ""}`}
+                  >
                     <h3 className="font-display text-lg font-semibold text-ink-fg">
                       {t.items[project.key].name}
                     </h3>

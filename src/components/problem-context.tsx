@@ -34,10 +34,12 @@ export function ProblemProvider({ children }: { children: ReactNode }) {
 export function ProjectSlot({
   project,
   badge,
+  className = "",
   children,
 }: {
   project: string;
   badge: string;
+  className?: string;
   children: ReactNode;
 }) {
   const { picked } = useProblem();
@@ -46,7 +48,7 @@ export function ProjectSlot({
   return (
     <div
       id={`project-${project}`}
-      className={`scroll-mt-28 ${
+      className={`scroll-mt-28 ${className} ${
         matches
           ? "relative -order-1 rounded-2xl ring-2 ring-brand-400 ring-offset-4 ring-offset-ink"
           : ""

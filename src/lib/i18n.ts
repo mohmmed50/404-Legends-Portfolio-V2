@@ -90,6 +90,7 @@ const en = {
       union: "ZNU Students' Union",
       rsa: "RSA Academy",
       tabaany: "Tabaany",
+      karma: "Karma Electronics",
     },
   },
   about: {
@@ -167,6 +168,11 @@ const en = {
         name: "Tabaany",
         description:
           "App for private tutors in Egypt: QR attendance, subscriptions, payments, and grades, with parents following along. The demo runs on sample data.",
+      },
+      karma: {
+        name: "Karma Electronics",
+        description:
+          "Online store for an electronics shop in 10th of Ramadan City: 387 products, Arabic and English search, and orders sent straight to the shop on WhatsApp.",
       },
       rsa: {
         name: "RSA Academy",
@@ -361,6 +367,7 @@ const ar: Dictionary = {
       union: "اتحاد طلاب جامعة الزقازيق الأهلية",
       rsa: "أكاديمية RSA",
       tabaany: "تابعني",
+      karma: "كارما للإلكترونيات",
     },
   },
   about: {
@@ -437,6 +444,11 @@ const ar: Dictionary = {
         name: "تابعني",
         description:
           "تطبيق للمدرسين في مصر: حضور بـ QR، واشتراكات، ومدفوعات، ودرجات، مع متابعة ولي الأمر. النسخة التجريبية تعمل ببيانات وهمية.",
+      },
+      karma: {
+        name: "كارما للإلكترونيات",
+        description:
+          "متجر لقطع الإلكترونيات في العاشر من رمضان: 387 منتجًا، وبحث بالعربية والإنجليزية، ويصل الطلب إلى المحل جاهزًا على واتساب.",
       },
       rsa: {
         name: "أكاديمية RSA",

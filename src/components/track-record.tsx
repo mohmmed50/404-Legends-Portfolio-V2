@@ -16,6 +16,7 @@ const LOGOS = [
   { key: "union", src: "/clients/znu-students-union-badge.webp" },
   { key: "rsa", src: "/clients/rsa.webp" },
   { key: "tabaany", src: null },
+  { key: "karma", src: "/clients/karma-electronics-light.svg" },
 ] as const;
 
 /** Each digit is a 0–9 column parked on its value; TrackPanel rolls it there. */
@@ -86,11 +87,11 @@ export function TrackRecord({ t }: { t: Dictionary["track"] }) {
               {t.logosTitle}
             </h2>
 
-            <ul data-logos className="grid grid-cols-2 gap-px md:grid-cols-5">
+            <ul data-logos className="grid grid-cols-2 gap-px md:grid-cols-3 lg:grid-cols-6">
               {LOGOS.map(({ key, src }) => (
                 <li
                   key={key}
-                  className="group flex flex-col items-center bg-ink-2 px-4 py-8 transition-colors duration-300 last:col-span-2 hover:bg-ink-3 md:last:col-span-1 lg:py-10"
+                  className="group flex flex-col items-center bg-ink-2 px-4 py-8 transition-colors duration-300 hover:bg-ink-3 lg:py-10"
                 >
                   <div data-logo className="flex w-full flex-col items-center">
                     <div className="relative flex h-24 w-full max-w-44 items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
