@@ -217,14 +217,35 @@ const en = {
   },
   technology: {
     eyebrow: "TECHNOLOGY",
-    title: "The stack behind the work",
+    title: "The technology we work with",
     intro:
-      "We choose technology based on the problem, not the trend — and go deep on a focused set rather than chasing every new tool.",
-    languages: "LANGUAGES",
-    frameworks: "FRAMEWORKS & RUNTIME",
-    data: "DATA",
-    platforms: "PLATFORMS & AI",
-    cloud: "Cloud Platforms",
+      "We pick what fits your problem, not what's in fashion. You get a system built on well-known tools that any team can carry on with.",
+    groups: {
+      interface: {
+        title: "Interfaces",
+        note: "The screens you and your customers use.",
+      },
+      apps: {
+        title: "Mobile and desktop",
+        note: "Apps for the phone and the office.",
+      },
+      backend: {
+        title: "Behind the scenes",
+        note: "The rules and calculations that run the work.",
+      },
+      data: {
+        title: "Data",
+        note: "Where your records are stored.",
+      },
+      ai: {
+        title: "AI and analysis",
+        note: "Reading images and analysing numbers.",
+      },
+      delivery: {
+        title: "Running and delivery",
+        note: "Getting the system live and keeping it updated.",
+      },
+    },
   },
   contact: {
     eyebrow: "START HERE",
@@ -467,12 +488,33 @@ const ar: Dictionary = {
     eyebrow: "التقنيات",
     title: "التقنيات التي نعمل بها",
     intro:
-      "نختار التقنية حسب المشكلة لا حسب الموضة، ونتعمق في مجموعة محددة بدلًا من ملاحقة كل أداة جديدة.",
-    languages: "لغات البرمجة",
-    frameworks: "أطر العمل والتشغيل",
-    data: "البيانات",
-    platforms: "المنصات والذكاء الاصطناعي",
-    cloud: "منصات سحابية",
+      "نختار ما يناسب مشكلتك لا ما يناسب الموضة، فتستلم نظامًا مبنيًا بأدوات معروفة يستطيع أي فريق أن يكمل عليها.",
+    groups: {
+      interface: {
+        title: "الواجهات",
+        note: "الشاشات التي تستخدمها أنت وعملاؤك.",
+      },
+      apps: {
+        title: "الموبايل والكمبيوتر",
+        note: "تطبيقات للهاتف ولأجهزة المكتب.",
+      },
+      backend: {
+        title: "خلف الكواليس",
+        note: "القواعد والحسابات التي تدير العمل.",
+      },
+      data: {
+        title: "البيانات",
+        note: "المكان الذي تُحفظ فيه سجلاتك.",
+      },
+      ai: {
+        title: "الذكاء الاصطناعي والتحليل",
+        note: "قراءة الصور وتحليل الأرقام.",
+      },
+      delivery: {
+        title: "التشغيل والنشر",
+        note: "تشغيل النظام وتحديثه باستمرار.",
+      },
+    },
   },
   contact: {
     eyebrow: "ابدأ من هنا",
