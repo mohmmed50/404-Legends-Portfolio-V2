@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Agent skills are not part of the site, keep them out of the language stats
+.claude/** linguist-vendored
