@@ -158,6 +158,15 @@ const en = {
     more: "More on GitHub",
     match: "Closest to your problem",
     hrTags: ["Attendance", "Payroll", "AI Assistant"],
+    karmaPanel: {
+      title: "The admin panel",
+      phone: "The admin panel on a phone",
+      points: [
+        "Change prices right in the table, and add products with photos from a phone",
+        "See at a glance what is missing a price, a photo, or a description",
+        "Accounts for the owner and the team, with a log of who changed what and when",
+      ],
+    },
     items: {
       hr: {
         name: "HR System",
@@ -172,7 +181,7 @@ const en = {
       karma: {
         name: "Karma Electronics",
         description:
-          "Online store for an electronics shop in 10th of Ramadan City: 387 products, Arabic and English search, and orders sent straight to the shop on WhatsApp.",
+          "Online store for an electronics shop in 10th of Ramadan City: 387 products, Arabic and English search, and orders sent straight to the shop on WhatsApp. It comes with an admin panel where the shop manages prices and products from a phone.",
       },
       rsa: {
         name: "RSA Academy",
@@ -434,6 +443,15 @@ const ar: Dictionary = {
     more: "المزيد على GitHub",
     match: "الأقرب لمشكلتك",
     hrTags: ["الحضور", "المرتبات", "مساعد ذكي"],
+    karmaPanel: {
+      title: "لوحة التحكم",
+      phone: "لوحة التحكم على الموبايل",
+      points: [
+        "تعديل السعر من الجدول مباشرة، وإضافة المنتجات بصورها من الموبايل",
+        "عدادات توضّح المنتجات التي ينقصها سعر أو صورة أو وصف",
+        "حسابات لصاحب المحل وفريقه، وسجل بمن عدّل وماذا ومتى",
+      ],
+    },
     items: {
       hr: {
         name: "نظام الموارد البشرية",
@@ -448,7 +466,7 @@ const ar: Dictionary = {
       karma: {
         name: "كارما للإلكترونيات",
         description:
-          "متجر لقطع الإلكترونيات في العاشر من رمضان: 387 منتجًا، وبحث بالعربية والإنجليزية، ويصل الطلب إلى المحل جاهزًا على واتساب.",
+          "متجر لقطع الإلكترونيات في العاشر من رمضان: 387 منتجًا، وبحث بالعربية والإنجليزية، ويصل الطلب إلى المحل جاهزًا على واتساب. ومعه لوحة تحكم يدير منها المحل الأسعار والمنتجات من الموبايل.",
       },
       rsa: {
         name: "أكاديمية RSA",

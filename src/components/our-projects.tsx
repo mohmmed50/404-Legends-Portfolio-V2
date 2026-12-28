@@ -16,6 +16,8 @@ type Project = {
   live?: string;
   /** Fills a whole row, so the grid has no empty cells. */
   wide?: boolean;
+  /** Grid columns the card takes; one column when omitted. */
+  span?: string;
 };
 
 const PROJECTS: Project[] = [
@@ -24,12 +26,14 @@ const PROJECTS: Project[] = [
     tags: [], // translated: t.hrTags
     image: "/projects/hr-system.png",
     live: "https://hr-system-ten-tawny.vercel.app",
+    span: "sm:max-lg:col-span-full",
   },
   {
     key: "karma",
-    tags: ["HTML", "CSS", "JavaScript"],
+    tags: ["JavaScript", "Cloudflare Workers", "Cloudflare D1"],
     image: "/projects/karma-electronics.png",
     live: "https://karma-store.404legend.space",
+    span: "sm:col-span-2",
   },
   {
     key: "tabaany",
@@ -64,6 +68,7 @@ const PROJECTS: Project[] = [
     image: "/projects/wedding-invitation.png",
     live: "https://wedding-invitation1-one.vercel.app",
     wide: true,
+    span: "sm:col-span-2",
   },
 ];
 
@@ -98,13 +103,13 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
           </p>
         </ScrollReveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-flow-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
             <ProjectSlot
               key={project.key}
               project={project.key}
               badge={t.match}
-              className={project.wide ? "sm:col-span-full" : ""}
+              className={project.span}
             >
               <ScrollReveal className="h-full" delay={(i % 3) * 0.06}>
                 <article
@@ -112,27 +117,57 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
                     project.wide ? "sm:flex-row" : ""
                   }`}
                 >
+                  {/* Karma shows the store and its admin panel side by side. */}
                   <div
-                    className={`relative aspect-16/10 overflow-hidden bg-ink-3 ${
-                      project.wide ? "sm:w-1/2 sm:shrink-0" : ""
-                    }`}
+                    className={
+                      project.key === "karma"
+                        ? "grid gap-px bg-line sm:grid-cols-2"
+                        : project.wide
+                          ? "sm:min-h-60 sm:w-1/2 sm:shrink-0"
+                          : ""
+                    }
                   >
-                    <Image
-                      src={project.image}
-                      alt={`${t.items[project.key].name} — ${t.screenshot}`}
-                      fill
-                      sizes={
-                        project.wide
-                          ? "(min-width: 640px) 50vw, 100vw"
-                          : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      }
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    {project.live ? (
-                      <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-brand-200 backdrop-blur-sm">
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-                        {t.live}
-                      </span>
+                    <div
+                      className={`relative aspect-16/10 overflow-hidden bg-ink-3 ${
+                        project.wide ? "sm:aspect-auto sm:h-full" : ""
+                      }`}
+                    >
+                      <Image
+                        src={project.image}
+                        alt={`${t.items[project.key].name} — ${t.screenshot}`}
+                        fill
+                        sizes={
+                          project.wide
+                            ? "(min-width: 640px) 50vw, 100vw"
+                            : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        }
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      {project.live ? (
+                        <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-brand-200 backdrop-blur-sm">
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+                          {t.live}
+                        </span>
+                      ) : null}
+                    </div>
+                    {project.key === "karma" ? (
+                      <div className="relative aspect-16/10 overflow-hidden bg-ink-3">
+                        <Image
+                          src="/projects/karma-admin.png"
+                          alt={`${t.items.karma.name} — ${t.karmaPanel.title}`}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <Image
+                          src="/projects/karma-admin-mobile.png"
+                          alt={t.karmaPanel.phone}
+                          width={780}
+                          height={1688}
+                          sizes="120px"
+                          className="absolute -bottom-6 left-4 w-[22%] rounded-lg border-2 border-ink shadow-2xl"
+                        />
+                      </div>
                     ) : null}
                   </div>
 
@@ -145,6 +180,18 @@ export function OurProjects({ t }: { t: Dictionary["projects"] }) {
                     <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
                       {t.items[project.key].description}
                     </p>
+                    {project.key === "karma" ? (
+                      <div className="mt-5 border-t border-line pt-4">
+                        <h4 className="text-sm font-semibold text-ink-fg">
+                          {t.karmaPanel.title}
+                        </h4>
+                        <ul className="mt-3 grid gap-x-6 gap-y-3 text-sm leading-relaxed text-ink-fg-muted sm:grid-cols-3">
+                          {t.karmaPanel.points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                     <ul className="mt-4 flex flex-wrap gap-1.5 pt-0.5">
                       {(project.key === "hr" ? t.hrTags : project.tags).map(
                         (tag) => (
