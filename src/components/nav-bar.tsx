@@ -99,6 +99,11 @@ export function NavBar({ lang, t }: { lang: Lang; t: Dictionary["nav"] }) {
             href={LANG_PATH[otherLang]}
             hrefLang={otherLang}
             lang={otherLang}
+            // A prefetch would run before the cookie is set and cache the redirect to /ar.
+            prefetch={false}
+            onClick={() => {
+              document.cookie = `lang=${otherLang}; path=/; max-age=31536000; samesite=lax`;
+            }}
             className="inline-flex h-11 items-center gap-1.5 px-2 text-sm text-ink-fg-muted transition-colors hover:text-ink-fg"
           >
             <Languages size={16} aria-hidden />
